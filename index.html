@@ -213,6 +213,23 @@
   .about .facts{margin-top:26px;font-family:var(--en);font-size:.8rem;letter-spacing:.04em;color:var(--taupe);line-height:1.9}
   .about .facts .ko{font-family:var(--ko)}
   .about .facts .nw{white-space:nowrap}
+  /* ---- what readers say ---- */
+  .reviews{padding:40px 0 60px}
+  .reviews h2{font-family:var(--en);font-style:italic;font-weight:400;text-align:center;
+    font-size:1.5rem;color:var(--ink);margin-bottom:6px}
+  .reviews .sub{text-align:center;font-family:var(--ko);color:var(--taupe);font-size:1rem;margin-bottom:36px}
+  .reviews-grid{display:grid;grid-template-columns:1fr;gap:22px}
+  .review{margin:0;background:rgba(255,255,255,.5);border:1px solid rgba(124,151,179,.28);
+    border-radius:14px;padding:26px 26px 22px;box-shadow:0 16px 40px -28px rgba(42,58,74,.4)}
+  .review .stars{display:block;width:92px;height:17px;color:var(--rose);margin-bottom:14px}
+  .review blockquote{margin:0}
+  .review .q-en{font-family:var(--en);font-size:1.08rem;line-height:1.6;color:var(--ink)}
+  .review .q-ko{font-family:var(--ko);font-size:.92rem;line-height:1.7;color:var(--taupe);margin-top:8px;word-break:keep-all}
+  .review figcaption{margin-top:16px;font-family:var(--en);font-size:.78rem;letter-spacing:.04em;color:var(--taupe)}
+  .reviews-more{text-align:center;margin-top:30px;font-family:var(--en);font-size:.9rem}
+  .reviews-more a{color:var(--denim);text-decoration:none}
+  .reviews-more a:hover{text-decoration:underline}
+
   /* ---- dedication ---- */
   .dedication{padding:80px 0;text-align:center}
   .dedication .quote{font-family:var(--en);font-style:italic;font-size:clamp(1.3rem,3.6vw,1.9rem);
@@ -275,6 +292,7 @@
   @media(min-width:720px){
     .hero{padding:110px 0 80px}
     .spreads{grid-template-columns:1fr}
+    .reviews-grid{grid-template-columns:1fr 1fr}
   }
 
   /* phones — tighter rhythm, no sub-12px type */
@@ -384,6 +402,16 @@
   </div>
 </section>
 
+<!-- WHAT READERS SAY (cards are built from the REVIEWS list in the script below) -->
+<section class="reviews" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <h2 id="reviews-title" class="reveal">What readers say</h2>
+    <p class="sub reveal">독자 후기</p>
+    <div class="reviews-grid" id="reviews-grid"></div>
+    <p class="reviews-more reveal"><a data-amazon-reviews target="_blank" rel="noopener">Read all reviews on Amazon →</a></p>
+  </div>
+</section>
+
 <!-- DEDICATION -->
 <section class="dedication">
   <div class="wrap reveal">
@@ -430,6 +458,40 @@
 </footer>
 
 <script>
+  /* What readers say. To add a review, add one entry to this list.
+     No reviewer names until they give permission: region and role only. */
+  const REVIEWS = [
+    { en: 'I ended up being teary-eyed reading it aloud to my son.',
+      ko: '아들에게 소리 내어 읽어주다가 눈물이 났어요.',
+      who: 'Amazon review · Mom of a half-Korean son, US' },
+    { en: 'You can really tell a mom wrote this.',
+      ko: '엄마가 쓴 책이라는 게 느껴져요.',
+      who: 'Amazon review · Canada' },
+    { en: 'Great to share with our granddaughter who will be bilingual. Highly recommend!!',
+      ko: '이중언어로 자랄 손녀와 함께 읽기 좋아요. 강력 추천합니다!',
+      who: 'Amazon review · Grandparent, US' },
+    { en: 'A heartwarming book to read with bilingual children.',
+      ko: '이중언어 아이와 함께 읽는 따뜻한 책.',
+      who: 'Amazon review · Canada' },
+  ];
+  const STAR = 'M8.5 1.2l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L4 15l.9-5L1.3 6.5l5-.7z';
+  const STARS_SVG = '<svg class="stars" viewBox="0 0 92 17" role="img" aria-label="5 out of 5 stars" fill="currentColor">'
+    + [0, 1, 2, 3, 4].map(i => `<path transform="translate(${i * 18.75} 0)" d="${STAR}"/>`).join('') + '</svg>';
+  const reviewsGrid = document.getElementById('reviews-grid');
+  REVIEWS.forEach(r => {
+    const fig = document.createElement('figure');
+    fig.className = 'review reveal';
+    fig.innerHTML = STARS_SVG + '<blockquote><p class="q-en"></p><p class="q-ko" lang="ko"></p></blockquote><figcaption></figcaption>';
+    fig.querySelector('.q-en').textContent = '“' + r.en + '”';
+    fig.querySelector('.q-ko').textContent = r.ko;
+    fig.querySelector('figcaption').textContent = r.who;
+    reviewsGrid.appendChild(fig);
+  });
+  // "Read all reviews" uses the hero's Amazon link, jumped to its reviews.
+  document.querySelectorAll('a[data-amazon-reviews]').forEach(a => {
+    a.href = document.querySelector('.hero a.cta').href + '#customerReviews';
+  });
+
   const io=new IntersectionObserver((es)=>{
     es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
   },{threshold:.12});
