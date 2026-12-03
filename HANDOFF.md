@@ -18,11 +18,7 @@ The Command Center project reads it each weekday morning to plan April's day.
 
 ## Unfinished
 - lihallc.com (`code_LihaLLC`): the two "Brand" links point to `/brand`, which redirects to `/brand/`. The fix is to change them to `/brand/` in `index.html:246` and `brand/index.html:302`. April hasn't approved it yet.
-- Puddle (`~/00_dev/onpuddle`): April said not to do Puddle work from this project. Copy edits are sitting there uncommitted in `public/index.html`, `src/i18n/ko.js` and `src/listings.js`:
-  - remove "Apps made by moms go first." in English and Korean
-  - new "Your app here" text
-  - That clone is 90 commits behind origin, and `src/admin.js` also has a change that this session didn't make.
-  - Whoever works on Puddle next should look at it before pulling.
+- Puddle copy change: done and pushed in onpuddle (95e99d0). Details are in onpuddle's own `HANDOFF.md`.
 
 ## Next step
 On a real iPhone, open https://books.lihallc.com in Safari and in the Instagram in-app browser. Play the Peek inside video with sound, then tap both Buy on Amazon buttons and "Read all reviews on Amazon →". Each should open the Amazon page for B0HJD826DJ.
