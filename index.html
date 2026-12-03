@@ -177,6 +177,9 @@
   .cta:focus-visible{outline:3px solid var(--denim);outline-offset:3px}
   .series-tag{margin-top:30px;font-family:var(--en);font-size:.82rem;letter-spacing:.16em;
     text-transform:uppercase;color:var(--denim)}
+  .buy-ca{margin-top:12px;font-family:var(--en);font-size:.85rem;color:var(--taupe);white-space:nowrap}
+  .buy-ca a{color:var(--denim);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(124,151,179,.45)}
+  .buy-ca a:hover{text-decoration-color:currentColor}
   .price-note{margin-top:14px;font-family:var(--en);font-size:.8rem;letter-spacing:.04em;color:var(--taupe)}
 
   /* ---- the heart section ---- */
@@ -343,6 +346,7 @@
     </div>
 
     <a class="cta reveal" href="https://www.amazon.com/dp/B0HJD826DJ" target="_blank" rel="noopener" onclick="gtag('event', 'buy_amazon_click');">Buy on Amazon</a>
+    <p class="buy-ca reveal">In Canada? <a href="https://www.amazon.ca/dp/B0HJD826DJ" target="_blank" rel="noopener" onclick="gtag('event', 'buy_amazon_click', {store: 'amazon.ca'});">Buy on Amazon.ca</a></p>
     <p class="price-note reveal">Paperback · $12.99</p>
 
     <p class="series-tag reveal">Book One of the Liha series</p>
@@ -388,6 +392,7 @@
     </figure>
     <div class="peek-buy reveal">
       <a class="cta" data-amazon-buy target="_blank" rel="noopener">Buy on Amazon</a>
+      <p class="buy-ca">In Canada? <a href="https://www.amazon.ca/dp/B0HJD826DJ" target="_blank" rel="noopener" onclick="gtag('event', 'buy_amazon_click', {store: 'amazon.ca'});">Buy on Amazon.ca</a></p>
     </div>
     <div class="spreads">
       <div class="spread reveal">
