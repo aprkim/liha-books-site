@@ -170,10 +170,10 @@
   .hero-line .ko{font-size:1.22rem;display:block}
   .hero-line .en{font-size:.9rem;margin-top:4px;display:block;color:rgba(138,124,110,.72);text-wrap:balance}
   .hero-buy{margin-top:34px}
-  .hero .cta{font-size:.88rem;padding:12px 25px;white-space:nowrap;
+  .hero .cta,.peek-buy .cta{font-size:.88rem;padding:12px 25px;white-space:nowrap;
     box-shadow:0 2px 8px -2px rgba(42,58,74,.12);transition:background .18s}
-  .hero a.cta:hover{background:var(--rose-deep);transform:none;box-shadow:0 2px 8px -2px rgba(42,58,74,.12)}
-  .hero .cta:focus-visible{outline-color:var(--ink)}
+  .hero a.cta:hover,.peek-buy a.cta:hover{background:var(--rose-deep);transform:none;box-shadow:0 2px 8px -2px rgba(42,58,74,.12)}
+  .hero .cta:focus-visible,.peek-buy .cta:focus-visible{outline-color:var(--ink)}
 
   /* CTA */
   .cta{display:inline-flex;align-items:center;gap:10px;background:var(--rose);color:#fff;
@@ -355,7 +355,7 @@
 
     <div class="hero-buy reveal">
       <a class="cta" href="https://www.amazon.com/dp/B0HJD826DJ" target="_blank" rel="noopener" onclick="gtag('event', 'buy_amazon_click');">Buy on Amazon · $12.99</a>
-      <p class="buy-ca">In Canada? <a href="https://www.amazon.ca/dp/B0HJD826DJ" target="_blank" rel="noopener" onclick="gtag('event', 'buy_amazon_click', {store: 'amazon.ca'});">Buy on Amazon.ca</a></p>
+      <p class="buy-ca">In Canada? <a href="https://www.amazon.ca/dp/B0HJD826DJ" target="_blank" rel="noopener" onclick="gtag('event', 'buy_amazon_click', {store: 'amazon.ca'});">Amazon.ca</a></p>
     </div>
   </div>
 </section>
@@ -399,7 +399,7 @@
     </figure>
     <div class="peek-buy reveal">
       <a class="cta" data-amazon-buy target="_blank" rel="noopener">Buy on Amazon</a>
-      <p class="buy-ca">In Canada? <a href="https://www.amazon.ca/dp/B0HJD826DJ" target="_blank" rel="noopener" onclick="gtag('event', 'buy_amazon_click', {store: 'amazon.ca'});">Buy on Amazon.ca</a></p>
+      <p class="buy-ca">In Canada? <a href="https://www.amazon.ca/dp/B0HJD826DJ" target="_blank" rel="noopener" onclick="gtag('event', 'buy_amazon_click', {store: 'amazon.ca'});">Amazon.ca</a></p>
     </div>
     <div class="spreads">
       <div class="spread reveal">
