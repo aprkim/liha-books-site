@@ -165,9 +165,15 @@
     display:flex;align-items:center;justify-content:center;overflow:hidden}
   .cover-frame img{width:100%;height:100%;object-fit:cover;display:block}
 
-  .hero-line{margin:22px auto 34px;max-width:520px}
-  .hero-line .ko{font-size:1.22rem}
-  .hero-line .en{font-size:1rem;margin-top:6px;display:block}
+  /* label + headline + sub: one tight group; buy button + Canada line: another */
+  .hero-line{margin:30px auto 0;max-width:520px}
+  .hero-line .ko{font-size:1.22rem;display:block}
+  .hero-line .en{font-size:.9rem;margin-top:4px;display:block;color:rgba(138,124,110,.72);text-wrap:balance}
+  .hero-buy{margin-top:34px}
+  .hero .cta{font-size:.88rem;padding:12px 25px;white-space:nowrap;
+    box-shadow:0 2px 8px -2px rgba(42,58,74,.12);transition:background .18s}
+  .hero a.cta:hover{background:var(--rose-deep);transform:none;box-shadow:0 2px 8px -2px rgba(42,58,74,.12)}
+  .hero .cta:focus-visible{outline-color:var(--ink)}
 
   /* CTA */
   .cta{display:inline-flex;align-items:center;gap:10px;background:var(--rose);color:#fff;
@@ -175,12 +181,11 @@
     box-shadow:0 12px 26px -10px rgba(176,104,125,.7);transition:transform .18s,box-shadow .18s,background .18s}
   a.cta:hover{background:var(--rose-deep);transform:translateY(-2px);box-shadow:0 16px 30px -10px rgba(176,104,125,.8)}
   .cta:focus-visible{outline:3px solid var(--denim);outline-offset:3px}
-  .series-tag{margin-top:30px;font-family:var(--en);font-size:.82rem;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--denim)}
-  .buy-ca{margin-top:12px;font-family:var(--en);font-size:.85rem;color:var(--taupe);white-space:nowrap}
-  .buy-ca a{color:var(--denim);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(124,151,179,.45)}
-  .buy-ca a:hover{text-decoration-color:currentColor}
-  .price-note{margin-top:14px;font-family:var(--en);font-size:.8rem;letter-spacing:.04em;color:var(--taupe)}
+  .series-tag{margin-bottom:10px;font-family:var(--en);font-size:.72rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--taupe)}
+  .buy-ca{margin-top:10px;font-family:var(--en);font-size:.875rem;color:var(--taupe);white-space:nowrap}
+  .buy-ca a{color:inherit;text-decoration:none;text-underline-offset:3px}
+  .buy-ca a:hover{text-decoration:underline}
 
   /* ---- the heart section ---- */
   .heartsec{padding:70px 0;text-align:center}
@@ -343,15 +348,15 @@
     </div>
 
     <div class="hero-line braid center reveal">
+      <p class="series-tag">Book One of the Liha series</p>
       <span class="ko">영어로는 씩씩해지고, 한국말로는 따뜻해지는 아이.</span>
       <span class="en">English helps her feel brave. Korean helps her feel warm.</span>
     </div>
 
-    <a class="cta reveal" href="https://www.amazon.com/dp/B0HJD826DJ" target="_blank" rel="noopener" onclick="gtag('event', 'buy_amazon_click');">Buy on Amazon</a>
-    <p class="buy-ca reveal">In Canada? <a href="https://www.amazon.ca/dp/B0HJD826DJ" target="_blank" rel="noopener" onclick="gtag('event', 'buy_amazon_click', {store: 'amazon.ca'});">Buy on Amazon.ca</a></p>
-    <p class="price-note reveal">Paperback · $12.99</p>
-
-    <p class="series-tag reveal">Book One of the Liha series</p>
+    <div class="hero-buy reveal">
+      <a class="cta" href="https://www.amazon.com/dp/B0HJD826DJ" target="_blank" rel="noopener" onclick="gtag('event', 'buy_amazon_click');">Buy on Amazon · $12.99</a>
+      <p class="buy-ca">In Canada? <a href="https://www.amazon.ca/dp/B0HJD826DJ" target="_blank" rel="noopener" onclick="gtag('event', 'buy_amazon_click', {store: 'amazon.ca'});">Buy on Amazon.ca</a></p>
+    </div>
   </div>
 </section>
 
