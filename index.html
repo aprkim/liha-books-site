@@ -233,7 +233,11 @@
   .review blockquote{margin:0}
   .review .q-en{font-family:var(--en);font-size:1.08rem;line-height:1.6;color:var(--ink)}
   .review .q-ko{font-family:var(--ko);font-size:.92rem;line-height:1.7;color:var(--taupe);margin-top:8px;word-break:keep-all}
-  .review figcaption{margin-top:16px;font-family:var(--en);font-size:.78rem;letter-spacing:.04em;color:var(--taupe)}
+  .review figcaption{margin-top:18px;font-family:var(--en)}
+  .review figcaption::before{content:"";display:block;width:40px;height:2px;border-radius:2px;background:var(--wash);margin-bottom:14px}
+  .review .who{display:block;font-size:.84rem;color:var(--ink)}
+  .review .src{display:block;margin-top:4px;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe)}
+  .review .src .dot{color:rgba(138,124,110,.45)}
   .reviews-more{text-align:center;margin-top:30px;font-family:var(--en);font-size:.9rem}
   .reviews-more a{color:var(--denim);text-decoration:none}
   .reviews-more a:hover{text-decoration:underline}
@@ -473,20 +477,20 @@
 
 <script>
   /* What readers say. To add a review, add one entry to this list.
-     No reviewer names until they give permission: region and role only. */
+     name and role are optional; src is where the review was posted. */
   const REVIEWS = [
     { en: 'I ended up being teary-eyed reading it aloud to my son.',
       ko: '아들에게 소리 내어 읽어주다가 눈물이 났어요.',
-      who: 'Amazon review · Mom of a half-Korean son, US' },
+      name: 'Sharon', role: 'mom of a half-Korean son', src: 'US' },
     { en: 'You can really tell a mom wrote this.',
       ko: '엄마가 쓴 책이라는 게 느껴져요.',
-      who: 'Amazon review · Canada' },
+      name: 'Yoori', role: 'mom of two boys', src: 'Canada' },
     { en: 'Great to share with our granddaughter who will be bilingual. Highly recommend!!',
       ko: '이중언어로 자랄 손녀와 함께 읽기 좋아요. 강력 추천합니다!',
-      who: 'Amazon review · Grandparent, US' },
+      name: 'Davy', role: 'grandparent', src: 'US' },
     { en: 'A heartwarming book to read with bilingual children.',
       ko: '이중언어 아이와 함께 읽는 따뜻한 책.',
-      who: 'Amazon review · Canada' },
+      src: 'Canada' },
   ];
   const STAR = 'M8.5 1.2l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L4 15l.9-5L1.3 6.5l5-.7z';
   const STARS_SVG = '<svg class="stars" viewBox="0 0 92 17" role="img" aria-label="5 out of 5 stars" fill="currentColor">'
@@ -495,10 +499,19 @@
   REVIEWS.forEach(r => {
     const fig = document.createElement('figure');
     fig.className = 'review reveal';
-    fig.innerHTML = STARS_SVG + '<blockquote><p class="q-en"></p><p class="q-ko" lang="ko"></p></blockquote><figcaption></figcaption>';
+    fig.innerHTML = STARS_SVG + '<blockquote><p class="q-en"></p><p class="q-ko" lang="ko"></p></blockquote>'
+      + '<figcaption><span class="who"><span class="name"></span><em class="role"></em></span>'
+      + '<span class="src">Amazon review <span class="dot" aria-hidden="true">·</span> <span class="where"></span></span></figcaption>';
     fig.querySelector('.q-en').textContent = '“' + r.en + '”';
     fig.querySelector('.q-ko').textContent = r.ko;
-    fig.querySelector('figcaption').textContent = r.who;
+    const who = fig.querySelector('.who');
+    if (r.name || r.role) {
+      fig.querySelector('.name').textContent = r.name && r.role ? r.name + ', ' : (r.name || '');
+      fig.querySelector('.role').textContent = r.role || '';
+    } else {
+      who.remove();
+    }
+    fig.querySelector('.where').textContent = r.src;
     reviewsGrid.appendChild(fig);
   });
   // "Read all reviews" uses the hero's Amazon link, jumped to its reviews.
