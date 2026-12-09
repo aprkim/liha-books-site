@@ -123,6 +123,13 @@
     border-radius:18px;padding:40px 22px;box-shadow:0 20px 50px -30px rgba(42,58,74,.4)}
   .done:focus{outline:none}
   .done p{font-size:1.15rem;font-weight:500;line-height:1.6}
+  .done p.sub{margin-top:6px;font-size:.92rem;font-weight:400;color:#5d5348}
+  .check{display:block;margin:0 auto 18px;fill:none;stroke:var(--rose-deep);stroke-width:1.6;
+    stroke-linecap:round;stroke-linejoin:round}
+  .check circle{stroke-dasharray:132;stroke-dashoffset:132;animation:draw .7s ease-out forwards}
+  .check path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .35s ease-out .55s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @media (prefers-reduced-motion:reduce){.check circle,.check path{animation:none;stroke-dashoffset:0}}
   .cta{display:inline-flex;align-items:center;margin-top:24px;background:var(--denim-deep);color:#fff;
     font-family:var(--ko);font-size:.95rem;text-decoration:none;padding:13px 26px;border-radius:40px;
     box-shadow:0 2px 8px -2px rgba(42,58,74,.12);transition:background .18s}
@@ -218,7 +225,12 @@
   </form>
 
   <div class="done" id="done" hidden tabindex="-1">
-    <p>알림 신청 완료! 모집이 시작되면 제일 먼저 알려드릴게요 🙌</p>
+    <svg class="check" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+      <circle cx="24" cy="24" r="21"/>
+      <path d="M15 24.5l6.2 6.2L33.5 18"/>
+    </svg>
+    <p>알림 신청 완료!</p>
+    <p class="sub">모집이 시작되면 제일 먼저 알려드릴게요.</p>
     <a class="cta" href="/">그림책 보러 가기</a>
   </div>
   <footer class="foot"><a href="/">Liha Books</a></footer>
