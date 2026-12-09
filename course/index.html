@@ -78,6 +78,7 @@
   .author p{font-size:.92rem;line-height:1.55}
   .author small{display:block;font-family:var(--en);font-size:.82rem;color:var(--taupe);margin-top:2px}
   .other{margin-top:10px}
+  .multi{font-size:.8rem;font-weight:400;color:var(--taupe)}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .other[hidden]{display:none}
   .hint{font-size:.8rem;color:var(--taupe);margin:-6px 0 10px}
@@ -165,19 +166,23 @@
     </fieldset>
 
     <fieldset class="field">
-      <legend class="q">그림책을 왜 만들고 싶으세요?</legend>
-      <p class="hint">여러 개 골라도 돼요.</p>
+      <legend class="q">그림책을 왜 만들고 싶으세요? <span class="multi">(여러 개 가능)</span></legend>
       <div class="chips">
         <label class="chip"><input type="checkbox" name="why" value="우리 아이에게 선물"><span>우리 아이에게 선물</span></label>
         <label class="chip"><input type="checkbox" name="why" value="가족 이야기 남기기"><span>가족 이야기 남기기</span></label>
-        <label class="chip"><input type="checkbox" name="why" value="판매해 보고 싶어서"><span>판매해 보고 싶어서</span></label>
-        <label class="chip"><input type="checkbox" name="why" value="아직 잘 모르겠어요"><span>아직 잘 모르겠어요</span></label>
+        <label class="chip"><input type="checkbox" name="why" value="그림책 작가가 꿈이라서"><span>그림책 작가가 꿈이라서</span></label>
+        <label class="chip"><input type="checkbox" name="why" value="아이 교육·수업 자료로"><span>아이 교육·수업 자료로</span></label>
+        <label class="chip"><input type="checkbox" name="why" value="아마존에 내 책 올려 보기"><span>아마존에 내 책 올려 보기</span></label>
+        <label class="chip"><input type="checkbox" name="why" value="기타"><span>기타</span></label>
+      </div>
+      <div class="other" id="why-other-box" hidden>
+        <label class="sr-only" for="why-other">기타 이유</label>
+        <input type="text" id="why-other" name="whyOther" maxlength="120" autocomplete="off" placeholder="어떤 이유인지 짧게 적어 주세요">
       </div>
     </fieldset>
 
     <fieldset class="field">
-      <legend class="q">제일 막막한 부분은?</legend>
-      <p class="hint">여러 개 골라도 돼요.</p>
+      <legend class="q">제일 막막한 부분은? <span class="multi">(여러 개 가능)</span></legend>
       <div class="chips">
         <label class="chip"><input type="checkbox" name="stuck" value="스토리 쓰기"><span>스토리 쓰기</span></label>
         <label class="chip"><input type="checkbox" name="stuck" value="그림 만들기"><span>그림 만들기</span></label>
@@ -228,6 +233,7 @@
   const fWhere = document.getElementById('f-where');
   const done = document.getElementById('done');
   const other = document.getElementById('other');
+  const whyOtherBox = document.getElementById('why-other-box');
 
   const picked = name => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
 
@@ -236,6 +242,7 @@
       fWhere.classList.remove('invalid');
       other.hidden = e.target.value !== '그 외';
     }
+    if (e.target.name === 'why' && e.target.value === '기타') whyOtherBox.hidden = !e.target.checked;
   });
   emailEl.addEventListener('input', () => fEmail.classList.remove('invalid'));
 
@@ -261,7 +268,9 @@
     const body = new FormData();
     body.append('entry.' + ENTRY.email, email);
     body.append('entry.' + ENTRY.where, where);
-    body.append('entry.' + ENTRY.book, picked('why').join(', '));
+    const whyOther = form.whyOther.value.trim();
+    const why = picked('why').map(v => v === '기타' && whyOther ? `기타 (${whyOther})` : v);
+    body.append('entry.' + ENTRY.book, why.join(', '));
     body.append('entry.' + ENTRY.stuck, picked('stuck').join(', '));
     body.append('entry.' + ENTRY.price, picked('price')[0] || '');
     try {
