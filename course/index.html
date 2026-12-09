@@ -164,10 +164,16 @@
       <p class="err">사는 곳을 하나 골라 주세요.</p>
     </fieldset>
 
-    <div class="field">
-      <label class="q" for="book">어떤 그림책을 만들고 싶으세요?</label>
-      <input type="text" id="book" name="book" maxlength="200" autocomplete="off">
-    </div>
+    <fieldset class="field">
+      <legend class="q">그림책을 왜 만들고 싶으세요?</legend>
+      <p class="hint">여러 개 골라도 돼요.</p>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="why" value="우리 아이에게 선물"><span>우리 아이에게 선물</span></label>
+        <label class="chip"><input type="checkbox" name="why" value="가족 이야기 남기기"><span>가족 이야기 남기기</span></label>
+        <label class="chip"><input type="checkbox" name="why" value="판매해 보고 싶어서"><span>판매해 보고 싶어서</span></label>
+        <label class="chip"><input type="checkbox" name="why" value="아직 잘 모르겠어요"><span>아직 잘 모르겠어요</span></label>
+      </div>
+    </fieldset>
 
     <fieldset class="field">
       <legend class="q">제일 막막한 부분은?</legend>
@@ -182,7 +188,7 @@
     </fieldset>
 
     <fieldset class="field">
-      <legend class="q">$99 내외라면 신청하시겠어요?</legend>
+      <legend class="q">$99라면 신청하시겠어요?</legend>
       <div class="chips">
         <label class="chip"><input type="radio" name="price" value="네"><span>네</span></label>
         <label class="chip"><input type="radio" name="price" value="고민돼요"><span>고민돼요</span></label>
@@ -255,7 +261,7 @@
     const body = new FormData();
     body.append('entry.' + ENTRY.email, email);
     body.append('entry.' + ENTRY.where, where);
-    body.append('entry.' + ENTRY.book, form.book.value.trim());
+    body.append('entry.' + ENTRY.book, picked('why').join(', '));
     body.append('entry.' + ENTRY.stuck, picked('stuck').join(', '));
     body.append('entry.' + ENTRY.price, picked('price')[0] || '');
     try {
