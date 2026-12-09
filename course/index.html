@@ -40,9 +40,11 @@
     --paper:#F5EFE4;
     --ink:#2A3A4A;
     --rose:#CE8095;
-    --rose-deep:#B0687D;
+    --rose-deep:#A35870;
+    --rose-dark:#8F4C61;
+    --denim-deep:#587491;
     --denim:#7C97B3;
-    --taupe:#8A7C6E;
+    --taupe:#6F6255;
     --wash:#EAE0CE;
     --en:Georgia,'Times New Roman',serif;
     --ko:'Noto Serif KR',serif;
@@ -65,8 +67,19 @@
     border-radius:18px;padding:28px 20px;box-shadow:0 20px 50px -30px rgba(42,58,74,.4)}
   .field{border:0;margin:0 0 26px}
   .q{display:block;font-weight:500;font-size:1rem;margin-bottom:10px}
-  .tag{font-size:.78rem;font-weight:400;color:var(--taupe);margin-left:6px}
-  .tag.req{color:var(--rose-deep)}
+  .req{color:var(--rose-dark);margin-left:3px;font-weight:500}
+  .req-note{font-size:.8rem;color:var(--taupe);text-align:right;margin:-8px 0 16px}
+  .kicker{text-align:center;font-size:.86rem;font-weight:500;color:var(--rose-dark);margin-bottom:10px}
+  .format{display:table;margin:18px auto 0;padding:7px 16px;border-radius:40px;background:var(--wash);
+    font-size:.88rem;color:var(--ink);text-align:center}
+  .author{display:flex;align-items:center;gap:16px;max-width:420px;margin:28px auto 0;text-decoration:none;color:inherit}
+  .author img{width:76px;height:76px;border-radius:10px;object-fit:cover;flex:none;
+    box-shadow:0 10px 24px -14px rgba(42,58,74,.55)}
+  .author p{font-size:.92rem;line-height:1.55}
+  .author small{display:block;font-family:var(--en);font-size:.82rem;color:var(--taupe);margin-top:2px}
+  .other{margin-top:10px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .other[hidden]{display:none}
   .hint{font-size:.8rem;color:var(--taupe);margin:-6px 0 10px}
 
   input[type=email],input[type=text]{width:100%;font-family:var(--ko);font-size:16px;padding:13px 16px;
@@ -81,30 +94,30 @@
   .chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:40px;
     border:1px solid rgba(42,58,74,.2);background:var(--paper);font-size:.95rem;cursor:pointer;
     transition:background .15s,border-color .15s,color .15s;user-select:none}
-  .chip input:checked + span{background:var(--denim);border-color:var(--denim);color:#fff}
+  .chip input:checked + span{background:var(--denim-deep);border-color:var(--denim-deep);color:#fff}
   .chip input:focus-visible + span{outline:2px solid var(--rose);outline-offset:2px}
 
-  .err{display:none;margin-top:8px;font-size:.84rem;color:var(--rose-deep)}
+  .err{display:none;margin-top:8px;font-size:.84rem;color:var(--rose-dark)}
   .field.invalid .err{display:block}
   .field.invalid input[type=email]{border-color:var(--rose-deep)}
 
   .submit{display:block;width:100%;margin-top:6px;font-family:var(--ko);font-size:1.02rem;font-weight:500;
-    background:var(--rose);color:#fff;border:0;padding:15px 20px;border-radius:40px;cursor:pointer;
+    background:var(--rose-deep);color:#fff;border:0;padding:15px 20px;border-radius:40px;cursor:pointer;
     box-shadow:0 2px 8px -2px rgba(42,58,74,.12);transition:background .18s}
-  .submit:hover{background:var(--rose-deep)}
+  .submit:hover{background:var(--rose-dark)}
   .submit:focus-visible{outline:3px solid var(--denim);outline-offset:3px}
   .submit[disabled]{opacity:.6;cursor:default}
-  .status{min-height:0;margin-top:12px;font-size:.86rem;color:var(--rose-deep);text-align:center}
+  .status{min-height:0;margin-top:12px;font-size:.86rem;color:var(--rose-dark);text-align:center}
   .status:empty{margin-top:0}
 
   .done{margin-top:32px;text-align:center;background:rgba(255,255,255,.5);border:1px solid rgba(124,151,179,.28);
     border-radius:18px;padding:40px 22px;box-shadow:0 20px 50px -30px rgba(42,58,74,.4)}
   .done:focus{outline:none}
   .done p{font-size:1.15rem;font-weight:500;line-height:1.6}
-  .cta{display:inline-flex;align-items:center;margin-top:24px;background:var(--denim);color:#fff;
+  .cta{display:inline-flex;align-items:center;margin-top:24px;background:var(--denim-deep);color:#fff;
     font-family:var(--ko);font-size:.95rem;text-decoration:none;padding:13px 26px;border-radius:40px;
     box-shadow:0 2px 8px -2px rgba(42,58,74,.12);transition:background .18s}
-  .cta:hover{background:#67839f}
+  .cta:hover{background:#4a6580}
   .cta:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 
   @media(min-width:640px){
@@ -119,33 +132,45 @@
 
 <main>
   <p class="eyebrow"><a href="/">Liha Books · 리하 북스</a></p>
-  <h1>1월 그림책 강의 대기 명단</h1>
-  <p class="desc">AI로 그림책 만들어서 아마존에 출간하기까지, 제가 한 과정을 그대로 알려드려요. 대기 명단에 남겨주시면 오픈 소식을 제일 먼저 보내드려요.</p>
+  <p class="kicker">1월 그림책 강의 대기 명단</p>
+  <h1>내가 만든 그림책,<br>아마존에서 실물로 받아보기</h1>
+  <p class="desc">미드저니와 클로드로 그림과 글을 만들고, 피그마로 편집해서, 아마존 KDP로 출간하기까지. 제가 한 과정을 그대로 알려드려요.</p>
+  <p class="format">녹화 강의 + 줌 라이브 2회 · 4주 과정 · 1월 개강</p>
+
+  <a class="author" href="/">
+    <img src="/cover.jpg" alt="그림책 Two Languages in My Heart 표지" width="1200" height="1200" loading="lazy">
+    <p>이 방법으로 제가 직접 만들어 아마존에 출간한 그림책이에요.<small>Two Languages in My Heart · April Kim</small></p>
+  </a>
 
   <form class="card" id="waitlist" novalidate>
+    <p class="req-note"><span class="req" aria-hidden="true">*</span> 필수</p>
     <div class="field" id="f-email">
-      <label class="q" for="email">이메일 <span class="tag req">필수</span></label>
-      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+      <label class="q" for="email">이메일<span class="req" aria-hidden="true">*</span></label>
+      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-required="true">
       <p class="err" id="email-err">이메일 주소를 확인해 주세요.</p>
     </div>
 
     <fieldset class="field" id="f-where">
-      <legend class="q">어디 살고 계세요? <span class="tag req">필수</span></legend>
+      <legend class="q">어디 살고 계세요?<span class="req" aria-hidden="true">*</span></legend>
       <div class="chips">
         <label class="chip"><input type="radio" name="where" value="미국"><span>미국</span></label>
         <label class="chip"><input type="radio" name="where" value="한국"><span>한국</span></label>
         <label class="chip"><input type="radio" name="where" value="그 외"><span>그 외</span></label>
       </div>
+      <div class="other" id="other" hidden>
+        <label class="sr-only" for="where-other">사는 도시나 시간대</label>
+        <input type="text" id="where-other" name="whereOther" maxlength="80" autocomplete="off" placeholder="사는 도시나 시간대 (예: 런던, 시드니)">
+      </div>
       <p class="err">사는 곳을 하나 골라 주세요.</p>
     </fieldset>
 
     <div class="field">
-      <label class="q" for="book">어떤 그림책을 만들고 싶으세요? <span class="tag">선택</span></label>
+      <label class="q" for="book">어떤 그림책을 만들고 싶으세요?</label>
       <input type="text" id="book" name="book" maxlength="200" autocomplete="off">
     </div>
 
     <fieldset class="field">
-      <legend class="q">제일 막막한 부분은? <span class="tag">선택</span></legend>
+      <legend class="q">제일 막막한 부분은?</legend>
       <p class="hint">여러 개 골라도 돼요.</p>
       <div class="chips">
         <label class="chip"><input type="checkbox" name="stuck" value="스토리 쓰기"><span>스토리 쓰기</span></label>
@@ -157,16 +182,15 @@
     </fieldset>
 
     <fieldset class="field">
-      <legend class="q">이런 강의라면 얼마가 적당할까요? <span class="tag">선택</span></legend>
+      <legend class="q">$99 내외라면 신청하시겠어요?</legend>
       <div class="chips">
-        <label class="chip"><input type="radio" name="price" value="$49"><span>$49</span></label>
-        <label class="chip"><input type="radio" name="price" value="$99"><span>$99</span></label>
-        <label class="chip"><input type="radio" name="price" value="$149"><span>$149</span></label>
-        <label class="chip"><input type="radio" name="price" value="잘 모르겠어요"><span>잘 모르겠어요</span></label>
+        <label class="chip"><input type="radio" name="price" value="네"><span>네</span></label>
+        <label class="chip"><input type="radio" name="price" value="고민돼요"><span>고민돼요</span></label>
+        <label class="chip"><input type="radio" name="price" value="아니요"><span>아니요</span></label>
       </div>
     </fieldset>
 
-    <button type="submit" class="submit">대기 명단에 신청하기</button>
+    <button type="submit" class="submit">개강 알림 받기</button>
     <p class="status" id="status" role="status" aria-live="polite"></p>
   </form>
 
@@ -197,11 +221,15 @@
   const fEmail = document.getElementById('f-email');
   const fWhere = document.getElementById('f-where');
   const done = document.getElementById('done');
+  const other = document.getElementById('other');
 
   const picked = name => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
 
   form.addEventListener('change', e => {
-    if (e.target.name === 'where') fWhere.classList.remove('invalid');
+    if (e.target.name === 'where') {
+      fWhere.classList.remove('invalid');
+      other.hidden = e.target.value !== '그 외';
+    }
   });
   emailEl.addEventListener('input', () => fEmail.classList.remove('invalid'));
 
@@ -210,7 +238,11 @@
     statusEl.textContent = '';
     const email = emailEl.value.trim().toLowerCase();
     const emailOk = email && emailEl.checkValidity() && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-    const where = picked('where')[0] || '';
+    const whereChoice = picked('where')[0] || '';
+    const whereOther = form.whereOther.value.trim();
+    // The city/time zone rides in the same "where" answer, so the
+    // Google Form needs no new question: e.g. "그 외 (런던)".
+    const where = whereChoice === '그 외' && whereOther ? `그 외 (${whereOther})` : whereChoice;
     fEmail.classList.toggle('invalid', !emailOk);
     fWhere.classList.toggle('invalid', !where);
     if (!emailOk) { emailEl.focus(); return; }
@@ -231,7 +263,7 @@
       // only network failures can be caught here.
       await fetch('https://docs.google.com/forms/d/e/' + FORM_ID + '/formResponse',
                   {method: 'POST', mode: 'no-cors', body});
-      if (typeof gtag === 'function') gtag('event', 'course_waitlist_submit', {where});
+      if (typeof gtag === 'function') gtag('event', 'course_waitlist_submit', {where: whereChoice});
       form.hidden = true;
       done.hidden = false;
       done.focus();
@@ -240,7 +272,7 @@
       statusEl.innerHTML = '보내지 못했어요. 다시 눌러 주시거나 <a href="mailto:hello@lihallc.com">hello@lihallc.com</a>으로 메일 주세요.';
     } finally {
       btn.disabled = false;
-      btn.textContent = '대기 명단에 신청하기';
+      btn.textContent = '개강 알림 받기';
     }
   });
 </script>
