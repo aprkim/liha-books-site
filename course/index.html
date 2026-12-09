@@ -73,17 +73,14 @@
   .format{display:table;margin:18px auto 0;padding:7px 16px;border-radius:40px;background:var(--wash);
     font-size:.88rem;color:var(--ink);text-align:center}
   .book{margin:34px auto 0;text-align:center}
-  .book a{display:inline-block;position:relative;border-radius:2px 6px 6px 2px;
-    transition:transform .25s ease}
+  .book a{display:inline-block;position:relative;border-radius:2px;transition:transform .25s ease}
   .book a:hover{transform:translateY(-3px)}
   .book a:focus-visible{outline:3px solid var(--denim);outline-offset:4px}
-  .book img{display:block;width:130px;height:130px;object-fit:cover;border-radius:2px 6px 6px 2px;
-    box-shadow:0 1px 2px rgba(42,58,74,.18),0 14px 24px -10px rgba(42,58,74,.45),0 28px 40px -22px rgba(42,58,74,.35)}
-  /* spine: a soft shadow line near the left edge and a page-edge highlight on the right */
-  .book a::before{content:"";position:absolute;inset:0 auto 0 0;width:9px;border-radius:2px 0 0 2px;
-    background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(255,255,255,.18) 55%,rgba(0,0,0,.06));pointer-events:none}
-  .book a::after{content:"";position:absolute;top:2px;bottom:2px;right:-3px;width:3px;border-radius:0 2px 2px 0;
-    background:repeating-linear-gradient(180deg,#fbf8f2 0 1px,#e6dccb 1px 2px);pointer-events:none}
+  .book img{display:block;width:130px;height:130px;object-fit:cover;border-radius:2px;
+    box-shadow:0 1px 2px rgba(42,58,74,.12),0 12px 22px -12px rgba(42,58,74,.4)}
+  /* paperback: one faint crease near the spine */
+  .book a::before{content:"";position:absolute;top:0;bottom:0;left:5px;width:1px;
+    background:rgba(0,0,0,.08);box-shadow:1px 0 0 rgba(255,255,255,.35);pointer-events:none}
   .book-label{margin-top:16px;font-size:.82rem;font-weight:500;color:var(--rose-dark)}
   .other{margin-top:10px}
   .multi{font-size:.8rem;font-weight:400;color:var(--taupe)}
