@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-STR03MW9GG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-STR03MW9GG');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your picture book, in print on Amazon | Liha Books</title>
+<meta name="description" content="A picture book course starting January 2027. Midjourney, Claude, and Figma, all the way to Amazon KDP, exactly how I made mine. Get notified first when it opens.">
+<link rel="canonical" href="https://books.lihallc.com/waitlist/en/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<!-- Open Graph (Threads, KakaoTalk, iMessage, Facebook) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Liha Books">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://books.lihallc.com/waitlist/en/">
+<meta property="og:title" content="Your picture book, in print on Amazon">
+<meta property="og:description" content="Picture book course, January 2027 · Get notified when it opens">
+<meta property="og:image" content="https://books.lihallc.com/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the picture book Two Languages in My Heart">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your picture book, in print on Amazon">
+<meta name="twitter:description" content="Picture book course, January 2027 · Get notified when it opens">
+<meta name="twitter:image" content="https://books.lihallc.com/og.jpg">
+
+<style>
+  :root{
+    --paper:#F5EFE4;
+    --ink:#2A3A4A;
+    --rose:#CE8095;
+    --rose-deep:#A35870;
+    --rose-dark:#8F4C61;
+    --denim-deep:#587491;
+    --denim:#7C97B3;
+    --taupe:#6F6255;
+    --wash:#EAE0CE;
+    --en:Georgia,'Times New Roman',serif;
+    --ko:'Noto Serif KR',serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--en);line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all}
+  .bloom{position:fixed;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0}
+  .bloom.a{width:420px;height:420px;background:var(--denim);top:-170px;right:-150px;opacity:.22}
+  .bloom.b{width:380px;height:380px;background:#D8C7A8;bottom:-180px;left:-160px;opacity:.30}
+  main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:56px 20px 72px}
+
+  .foot{margin-top:48px;text-align:center;font-family:var(--en);letter-spacing:.22em;text-transform:uppercase;font-size:.7rem}
+  .foot a{color:var(--taupe);text-decoration:none}
+  .foot a:hover{color:var(--ink)}
+  h1{font-weight:700;font-size:clamp(1.6rem,6.4vw,2.2rem);line-height:1.35;text-align:center}
+  .desc{margin:16px auto 0;max-width:460px;text-align:center;font-size:1rem;color:#5d5348;line-height:1.75}
+
+  .card{margin-top:32px;background:rgba(255,255,255,.5);border:1px solid rgba(124,151,179,.28);
+    border-radius:18px;padding:28px 20px;box-shadow:0 20px 50px -30px rgba(42,58,74,.4)}
+  .field{border:0;margin:0 0 26px}
+  .q{display:block;font-weight:500;font-size:1rem;margin-bottom:10px}
+  .req{color:var(--rose-dark);margin-left:3px;font-weight:500}
+  .req-note{font-size:.8rem;color:var(--taupe);text-align:right;margin:-8px 0 16px}
+  .kicker{text-align:center;font-size:.86rem;font-weight:500;color:var(--rose-dark);margin-bottom:10px}
+  .format{display:table;margin:18px auto 0;padding:7px 16px;border-radius:40px;background:var(--wash);
+    font-size:.88rem;color:var(--ink);text-align:center}
+  .book{margin:34px auto 0;text-align:center}
+  .book a{display:inline-block;position:relative;border-radius:2px;transition:transform .25s ease}
+  .book a:hover{transform:translateY(-3px)}
+  .book a:focus-visible{outline:3px solid var(--denim);outline-offset:4px}
+  .book img{display:block;width:130px;height:130px;object-fit:cover;border-radius:2px;
+    box-shadow:0 1px 2px rgba(42,58,74,.12),0 12px 22px -12px rgba(42,58,74,.4)}
+  /* paperback: one faint crease near the spine */
+  .book a::before{content:"";position:absolute;top:0;bottom:0;left:5px;width:1px;
+    background:rgba(0,0,0,.08);box-shadow:1px 0 0 rgba(255,255,255,.35);pointer-events:none}
+  .book-label{margin-top:16px;font-size:.82rem;font-weight:500;color:var(--rose-dark)}
+  .other{margin-top:10px}
+  .multi{font-size:.8rem;font-weight:400;color:var(--taupe)}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .other[hidden]{display:none}
+  .hint{font-size:.8rem;color:var(--taupe);margin:-6px 0 10px}
+
+  input[type=email],input[type=text]{width:100%;font-family:var(--en);font-size:16px;padding:13px 16px;
+    border:1px solid rgba(42,58,74,.2);border-radius:12px;background:var(--paper);color:var(--ink)}
+  input[type=email]:focus-visible,input[type=text]:focus-visible{outline:2px solid var(--denim);outline-offset:1px;border-color:var(--denim)}
+  input::placeholder{color:rgba(138,124,110,.7)}
+
+  /* single and multi choice as tappable chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{position:relative}
+  .chip input{position:absolute;opacity:0;width:1px;height:1px}
+  .chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:40px;
+    border:1px solid rgba(42,58,74,.2);background:var(--paper);font-size:.95rem;cursor:pointer;
+    transition:background .15s,border-color .15s,color .15s;user-select:none}
+  .chip input:checked + span{background:var(--denim-deep);border-color:var(--denim-deep);color:#fff}
+  .chip input:focus-visible + span{outline:2px solid var(--rose);outline-offset:2px}
+
+  .err{display:none;margin-top:8px;font-size:.84rem;color:var(--rose-dark)}
+  .field.invalid .err{display:block}
+  .field.invalid input[type=email]{border-color:var(--rose-deep)}
+
+  .submit{display:block;width:100%;margin-top:6px;font-family:var(--en);font-size:1.02rem;font-weight:500;
+    background:var(--rose-deep);color:#fff;border:0;padding:15px 20px;border-radius:40px;cursor:pointer;
+    box-shadow:0 2px 8px -2px rgba(42,58,74,.12);transition:background .18s}
+  .submit:hover{background:var(--rose-dark)}
+  .submit:focus-visible{outline:3px solid var(--denim);outline-offset:3px}
+  .submit[disabled]{opacity:.6;cursor:default}
+  .status{min-height:0;margin-top:12px;font-size:.86rem;color:var(--rose-dark);text-align:center}
+  .status:empty{margin-top:0}
+
+  .done{margin-top:32px;text-align:center;background:rgba(255,255,255,.5);border:1px solid rgba(124,151,179,.28);
+    border-radius:18px;padding:40px 22px;box-shadow:0 20px 50px -30px rgba(42,58,74,.4)}
+  .done:focus{outline:none}
+  .done p{font-size:1.15rem;font-weight:500;line-height:1.6}
+  .done p.sub{margin-top:6px;font-size:.92rem;font-weight:400;color:#5d5348}
+  .check{display:block;margin:0 auto 18px;fill:none;stroke:var(--rose-deep);stroke-width:1.6;
+    stroke-linecap:round;stroke-linejoin:round}
+  .check circle{stroke-dasharray:132;stroke-dashoffset:132;animation:draw .7s ease-out forwards}
+  .check path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .35s ease-out .55s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @media (prefers-reduced-motion:reduce){.check circle,.check path{animation:none;stroke-dashoffset:0}}
+  .cta{display:inline-flex;align-items:center;margin-top:24px;background:var(--denim-deep);color:#fff;
+    font-family:var(--en);font-size:.95rem;text-decoration:none;padding:13px 26px;border-radius:40px;
+    box-shadow:0 2px 8px -2px rgba(42,58,74,.12);transition:background .18s}
+  .cta:hover{background:#4a6580}
+  .cta:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+
+  @media(min-width:640px){
+    main{padding-top:80px}
+    .card{padding:36px 32px}
+    .book img{width:160px;height:160px}
+  }
+</style>
+</head>
+<body>
+<div class="bloom a"></div>
+<div class="bloom b"></div>
+
+<main>
+  <p class="kicker">Starting January 2027</p>
+  <h1>Your picture book,<br>in print on Amazon</h1>
+  <p class="desc">Midjourney, Claude, and Figma, all the way<br>to Amazon KDP. Exactly how I made mine.</p>
+
+  <figure class="book">
+    <a href="https://www.amazon.com/dp/B0HJD826DJ" target="_blank" rel="noopener" aria-label="See Two Languages in My Heart on Amazon (new tab)" onclick="if (typeof gtag === 'function') gtag('event', 'buy_amazon_click', {from: 'waitlist_en'});">
+      <img src="/cover.jpg" alt="Cover of the picture book Two Languages in My Heart" width="1200" height="1200">
+    </a>
+    <figcaption>
+      <p class="book-label">My book, made this way</p>
+    </figcaption>
+  </figure>
+
+  <form class="card" id="waitlist" novalidate>
+    <p class="req-note"><span class="req" aria-hidden="true">*</span> Required</p>
+    <div class="field" id="f-email">
+      <label class="q" for="email">Email<span class="req" aria-hidden="true">*</span></label>
+      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-required="true">
+      <p class="err" id="email-err">Please check your email address.</p>
+    </div>
+
+    <fieldset class="field" id="f-where">
+      <legend class="q">Where do you live?<span class="req" aria-hidden="true">*</span></legend>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="where" value="US"><span>United States</span></label>
+        <label class="chip"><input type="radio" name="where" value="Canada"><span>Canada</span></label>
+        <label class="chip"><input type="radio" name="where" value="Other"><span>Somewhere else</span></label>
+      </div>
+      <div class="other" id="other" hidden>
+        <label class="sr-only" for="where-other">Your city or time zone</label>
+        <input type="text" id="where-other" name="whereOther" maxlength="80" autocomplete="off" placeholder="Your city or time zone (e.g. London, Sydney)">
+      </div>
+      <p class="err">Please pick one.</p>
+    </fieldset>
+
+    <fieldset class="field">
+      <legend class="q">Why do you want to make a picture book? <span class="multi">(pick any)</span></legend>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="why" value="A gift for my child"><span>A gift for my child</span></label>
+        <label class="chip"><input type="checkbox" name="why" value="Keep a family story"><span>Keep a family story</span></label>
+        <label class="chip"><input type="checkbox" name="why" value="I dream of being an author"><span>I dream of being an author</span></label>
+        <label class="chip"><input type="checkbox" name="why" value="For teaching or class"><span>For teaching or class</span></label>
+        <label class="chip"><input type="checkbox" name="why" value="My own book on Amazon"><span>My own book on Amazon</span></label>
+        <label class="chip"><input type="checkbox" name="why" value="Other"><span>Other</span></label>
+      </div>
+      <div class="other" id="why-other-box" hidden>
+        <label class="sr-only" for="why-other">Other reason</label>
+        <input type="text" id="why-other" name="whyOther" maxlength="120" autocomplete="off" placeholder="Tell us in a few words">
+      </div>
+    </fieldset>
+
+    <fieldset class="field">
+      <legend class="q">What feels hardest? <span class="multi">(pick any)</span></legend>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="stuck" value="Writing the story"><span>Writing the story</span></label>
+        <label class="chip"><input type="checkbox" name="stuck" value="Making the art"><span>Making the art</span></label>
+        <label class="chip"><input type="checkbox" name="stuck" value="Editing and layout"><span>Editing and layout</span></label>
+        <label class="chip"><input type="checkbox" name="stuck" value="Publishing on Amazon"><span>Publishing on Amazon</span></label>
+        <label class="chip"><input type="checkbox" name="stuck" value="Marketing and sales"><span>Marketing and sales</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="field">
+      <legend class="q">Would you join at $99?</legend>
+      <p class="hint">Recorded lessons + 2 live Zoom calls · 4 weeks</p>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="price" value="Yes"><span>Yes</span></label>
+        <label class="chip"><input type="radio" name="price" value="Maybe"><span>Maybe</span></label>
+        <label class="chip"><input type="radio" name="price" value="No"><span>No</span></label>
+      </div>
+    </fieldset>
+
+    <button type="submit" class="submit">Notify me when it opens</button>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </form>
+
+  <div class="done" id="done" hidden tabindex="-1">
+    <svg class="check" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+      <circle cx="24" cy="24" r="21"/>
+      <path d="M15 24.5l6.2 6.2L33.5 18"/>
+    </svg>
+    <p>You're on the list!</p>
+    <p class="sub">We'll tell you first when signups open.</p>
+    <a class="cta" href="/">See the book</a>
+  </div>
+  <footer class="foot"><a href="/">Liha Books</a></footer>
+</main>
+
+<script>
+  /* Waitlist → Google Form → responses spreadsheet (same setup as the
+     signup on the main page). Values come from the form's
+     "Get pre-filled link". Every question in the Google Form is a
+     "Short answer" and none is required there: this page does the
+     checking. The form must NOT require sign-in. */
+  const FORM_ID = '1FAIpQLSdHihBmLTApMM5lFQt7jqdc1bxyyZO0nWdsc78qiHs7j1lYTg';
+  const ENTRY = {
+    email: '1132965897',
+    where: '1993339749',
+    book:  '867213098',
+    stuck: '610351712',
+    price: '77317441',
+  };
+
+  const form = document.getElementById('waitlist');
+  const statusEl = document.getElementById('status');
+  const emailEl = document.getElementById('email');
+  const fEmail = document.getElementById('f-email');
+  const fWhere = document.getElementById('f-where');
+  const done = document.getElementById('done');
+  const other = document.getElementById('other');
+  const whyOtherBox = document.getElementById('why-other-box');
+
+  const picked = name => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
+
+  form.addEventListener('change', e => {
+    if (e.target.name === 'where') {
+      fWhere.classList.remove('invalid');
+      other.hidden = e.target.value !== 'Other';
+    }
+    if (e.target.name === 'why' && e.target.value === 'Other') whyOtherBox.hidden = !e.target.checked;
+  });
+  emailEl.addEventListener('input', () => fEmail.classList.remove('invalid'));
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    statusEl.textContent = '';
+    const email = emailEl.value.trim().toLowerCase();
+    const emailOk = email && emailEl.checkValidity() && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    const whereChoice = picked('where')[0] || '';
+    const whereOther = form.whereOther.value.trim();
+    // The city/time zone rides in the same "where" answer, so the
+    // Google Form needs no new question: e.g. "Other (London)".
+    // English answers (US, Canada, Other) tell these rows apart from the
+    // Korean page's (미국, 한국, 그 외) in the shared sheet.
+    const where = whereChoice === 'Other' && whereOther ? `Other (${whereOther})` : whereChoice;
+    fEmail.classList.toggle('invalid', !emailOk);
+    fWhere.classList.toggle('invalid', !where);
+    if (!emailOk) { emailEl.focus(); return; }
+    if (!where) { fWhere.querySelector('input').focus(); return; }
+    if (FORM_ID.startsWith('PASTE')) { statusEl.textContent = 'Opening soon.'; return; }
+
+    const btn = form.querySelector('.submit');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    const body = new FormData();
+    body.append('entry.' + ENTRY.email, email);
+    body.append('entry.' + ENTRY.where, where);
+    const whyOther = form.whyOther.value.trim();
+    const why = picked('why').map(v => v === 'Other' && whyOther ? `Other (${whyOther})` : v);
+    body.append('entry.' + ENTRY.book, why.join(', '));
+    body.append('entry.' + ENTRY.stuck, picked('stuck').join(', '));
+    body.append('entry.' + ENTRY.price, picked('price')[0] || '');
+    try {
+      // Google Forms sends no CORS headers, so the response is opaque:
+      // only network failures can be caught here.
+      await fetch('https://docs.google.com/forms/d/e/' + FORM_ID + '/formResponse',
+                  {method: 'POST', mode: 'no-cors', body});
+      if (typeof gtag === 'function') gtag('event', 'course_waitlist_submit', {where: whereChoice, lang: 'en'});
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+      done.scrollIntoView({behavior: 'smooth', block: 'center'});
+    } catch (err) {
+      statusEl.innerHTML = 'Couldn\'t send it. Please try again, or email <a href="mailto:hello@lihallc.com">hello@lihallc.com</a>.';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Notify me when it opens';
+    }
+  });
+</script>
+</body>
+</html>
