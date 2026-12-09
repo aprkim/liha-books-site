@@ -7,24 +7,43 @@ The Command Center project reads it each weekday morning to plan April's day.
 (none yet)
 
 ## Done
-- Book JSON-LD: Book details, character (Liha), author sameAs (aprkim.com, Amazon author page), publisher sameAs (Instagram). Validated on validator.schema.org.
-- Peek inside: 36-second look-inside video (click to play, poster, `preload="none"`) plus a second Buy on Amazon button that copies the hero's Amazon link (a3b517b).
-- Footer: Instagram link to @lihabooks with a "책 소식 · Follow along" label (dbe4e9e).
-- "What readers say": 4 five-star Amazon reviews, no reviewer names. Edit the `REVIEWS` list in `index.html` to add more. Includes a "Read all reviews on Amazon →" link (bbfea18).
-- Other repos, same session:
-  - aprkim.com Links section now links to the book.
-  - lihallc.com: Puddle and Sori Blocks cards added, products reordered, founder line added; the brand page has Puddle and Sori Blocks dots.
-- All of the above is live and was checked on the live sites.
+- **/course: January picture book course waitlist** (0fe9fb0). Live at https://books.lihallc.com/course/.
+  - Korean, mobile-first page. It has a title, description, form, and thank-you screen, plus OG tags with the book cover (og.jpg).
+  - The form posts to the Google Form "1월 그림책 강의 대기 명단" (April's Google account). The form has 5 short-answer questions, none required, and no sign-in.
+  - Responses go to the Google Sheet "그림책 강의 대기 명단 (응답)".
+    - The **Form Responses 1** tab keeps every submission with its timestamp.
+    - The **명단** tab shows only the latest row for each email (SORTN formula). Download CSV from that tab.
+  - The 2 test rows from `waitlist-test@lihallc.com` were kept on purpose (April's call).
+  - GA event: `course_waitlist_submit`.
+- **Reviews**
+  - Two-line attribution: name and role, then "AMAZON REVIEW · US/CANADA" (033e07c).
+  - Names and roles come only from what's on Amazon: Sharon, *raising a half-Korean son*; Yoori; Davy, *grandparent*; Sue (9413206, 3ab3da2).
+  - On desktop, the attribution sits at the bottom of each card, so cards side by side line up (3700be7).
+  - April decided reviewer permission isn't needed for public Amazon reviews. If a reviewer asks, take their name or quote down right away.
+- **Buy buttons**
+  - Hero cleanup: one accent color, series label above the headline, "Buy on Amazon · $12.99" (f903740).
+  - The Peek inside button now matches the hero button (daa1eb0).
+  - "In Canada? Buy on Amazon.ca" is under both buttons (bfb6e00, aca38a6).
+- Signup card copy is English-first, with a Korean subheading (51619c9).
+- Earlier: Book JSON-LD, the Peek inside video (a3b517b), the footer Instagram link (dbe4e9e), the first reviews section (bbfea18), aprkim.com and lihallc.com updates, and the Puddle copy change (onpuddle 95e99d0).
+- **Security cleanup (outside this repo, 9 Dec 2026)**
+  - `~/.claude/settings.json`: allow rules cut from 494 to 25 read-only ones, and `skipDangerousModePermissionPrompt` removed. Backups are `*.bak-20261209`.
+  - Gmail and Google Drive connectors are off.
+  - The GitHub CLI token no longer has `delete_repo`.
+  - New global rules in `~/.claude/CLAUDE.md`: "go" before any commit or deploy, a mobile check for UI changes, no em-dashes in copy.
+- All site changes above are live and were checked on books.lihallc.com.
+
+- Review quotes now match the Amazon text: Sharon's full sentence, and Yoori's ends with "…" because the original continues.
+- lihallc.com (`code_LihaLLC`): both "Brand" nav links now point to `/brand/`, so there's no redirect.
+- Security decisions: keep Auto mode for everyday site and copy work, and switch to Ask for sign-ins, payments, production data, or long unattended runs. `Read(//Users/aprkim/**)` stays; April decided reading is fine.
 
 ## Unfinished
-- lihallc.com (`code_LihaLLC`): the two "Brand" links point to `/brand`, which redirects to `/brand/`. The fix is to change them to `/brand/` in `index.html:246` and `brand/index.html:302`. April hasn't approved it yet.
-- Puddle copy change: done and pushed in onpuddle (95e99d0). Details are in onpuddle's own `HANDOFF.md`.
+- YouTube: April is making a public playlist "Raising a Bilingual Kid" (*Call Me Umma* first, then *My daughter says "I speak Korean"*). Once she sends the link, add one line near the book's story that plays *Call Me Umma* inside the playlist. The footer stays Instagram only, because the channel's other videos (diet, fasting) are off-topic for book buyers.
 
 ## Next step
-On a real iPhone, open https://books.lihallc.com in Safari and in the Instagram in-app browser. Play the Peek inside video with sound, then tap both Buy on Amazon buttons and "Read all reviews on Amazon →". Each should open the Amazon page for B0HJD826DJ.
+Post https://books.lihallc.com/course/ on Threads. Check that the preview shows "1월 그림책 강의 대기 명단" and the book cover. Then check the 명단 tab in the response sheet for the first real signups.
 
 ## Blockers
 - Goodreads author claim is waiting on approval. After approval, add the Goodreads author URL to `author.sameAs` in the JSON-LD.
-- Reviewer names can't go on the page until each reviewer gives permission. Until then, attributions show region and role only.
 - The Spotify infringement report on the spam episode (6CkSFrUsLxaFibrOJknfgQ) is waiting on Spotify. Once the episode is removed, use Google's "Remove outdated content" tool.
-- The Sori Blocks App Store link "doesn't open" for April, but the app is live and the link is correct. Next step: April says where she opened it and what she saw.
+- The Sori Blocks App Store link "doesn't open" for April, but the app is live and the link is correct. Next: April says where she opened it and what she saw.
