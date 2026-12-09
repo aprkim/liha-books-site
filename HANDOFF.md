@@ -7,6 +7,7 @@ The Command Center project reads it each weekday morning to plan April's day.
 (none yet)
 
 ## Done
+- **/course top simplified (9 Dec 2026):** label "1월 개강 · 1기 12명 한정" (no minimum count, waitlist not capped), one-line description, format line "녹화 강의 + 줌 라이브 2회 · 4주 과정" moved under the $99 question, book line "이 방법으로 만든 제 책이에요."
 - **/course rewrite (9 Dec 2026):** headline "내가 만든 그림책, 아마존에서 실물로 받아보기" with the old title as a small label, tools named (Midjourney, Claude, Figma, KDP), format line "녹화 강의 + 줌 라이브 2회 · 4주 과정 · 1월 개강", book cover + author line, required fields marked with *, a city/time zone box when "그 외" is picked (sent inside the same "where" answer as "그 외 (city)", so the Google Form is unchanged), price question now "$99라면 신청하시겠어요?" 네/고민돼요/아니요, "어떤 그림책" text box replaced by "그림책을 왜 만들고 싶으세요?" multi-select chips: 우리 아이에게 선물 / 가족 이야기 남기기 / 그림책 작가가 꿈이라서 / 아이 교육·수업 자료로 / 아마존에 내 책 올려 보기 / 기타 (기타 opens a text box, saved as "기타 (text)"; all saved in the same book column, comma-joined), "(여러 개 가능)" next to multi-select questions, button "개강 알림 받기", darker button/chip/small-text colors for contrast.
 - **/course: January picture book course waitlist** (0fe9fb0). Live at https://books.lihallc.com/course/.
   - Korean, mobile-first page. It has a title, description, form, and thank-you screen, plus OG tags with the book cover (og.jpg).
