@@ -45,7 +45,7 @@ The Command Center project reads it each weekday morning to plan April's day.
 (none)
 
 ## Next step
-Post https://books.lihallc.com/waitlist/ on Threads. Check that the preview shows "1월 그림책 강의 대기 명단" and the book cover. Then check the 명단 tab in the response sheet for the first real signups.
+Post https://books.lihallc.com/waitlist/ on Threads. Check that the preview shows "내가 만든 그림책, 아마존에서 실물로 받아보기" / "2027년 1월 그림책 강의 · 모집 시작 알림 받기" and the book cover. Then check the 명단 tab in the response sheet for the first real signups.
 
 ## Blockers
 - Goodreads author claim is waiting on approval. After approval, add the Goodreads author URL to `author.sameAs` in the JSON-LD.
