@@ -35,10 +35,11 @@ The Command Center project reads it each weekday morning to plan April's day.
 
 - Review quotes now match the Amazon text: Sharon's full sentence, and Yoori's ends with "…" because the original continues.
 - lihallc.com (`code_LihaLLC`): both "Brand" nav links now point to `/brand/`, so there's no redirect.
+- YouTube: public playlist "Raising a Bilingual Kid" (PLI3hAUAVmKNQ): Mommy Short, *Call Me Umma*, *I speak Korean*, then the 4-year-old book Short. The book page links to it under the dedication ("Watch our story: raising a bilingual kid"), starting at the first video. GA event: `youtube_click`. The footer stays Instagram only. The Mommy Short now has an English title and description.
 - Security decisions: keep Auto mode for everyday site and copy work, and switch to Ask for sign-ins, payments, production data, or long unattended runs. `Read(//Users/aprkim/**)` stays; April decided reading is fine.
 
 ## Unfinished
-- YouTube: April is making a public playlist "Raising a Bilingual Kid" (*Call Me Umma* first, then *My daughter says "I speak Korean"*). Once she sends the link, add one line near the book's story that plays *Call Me Umma* inside the playlist. The footer stays Instagram only, because the channel's other videos (diet, fasting) are off-topic for book buyers.
+(none)
 
 ## Next step
 Post https://books.lihallc.com/course/ on Threads. Check that the preview shows "1월 그림책 강의 대기 명단" and the book cover. Then check the 명단 tab in the response sheet for the first real signups.
