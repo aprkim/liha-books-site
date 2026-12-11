@@ -2,6 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<script>
+  /* Course payment link (Stripe Payment Link). Change only this line. */
+  const STRIPE_LINK = 'https://buy.stripe.com/aFaaEXgCcf0D7Hnafr28800';
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-STR03MW9GG"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -11,7 +15,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>내 그림책을 아마존에서 실물로 · 1기 모집 | Liha Books</title>
-<meta name="description" content="4주 그림책 강의. 미드저니·클로드·피그마로 그림책을 만들어 아마존 KDP 출간까지. 2027년 1월 12일 개강, $79.">
+<meta name="description" content="4주 그림책 강의. 미드저니·클로드·피그마로 그림책을 만들어 아마존 KDP 출간까지. 2027년 1월 12일 개강, 1기 특가 $79.">
 <link rel="canonical" href="https://books.lihallc.com/course/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
@@ -21,7 +25,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://books.lihallc.com/course/">
 <meta property="og:title" content="내 그림책을 아마존에서 실물로 · 1기 모집">
-<meta property="og:description" content="4주 그림책 강의 · 2027년 1월 12일 개강 · $79">
+<meta property="og:description" content="4주 그림책 강의 · 2027년 1월 12일 개강 · 1기 특가 $79">
 <meta property="og:image" content="https://books.lihallc.com/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -29,7 +33,7 @@
 <meta property="og:image:alt" content="그림책 Two Languages in My Heart 표지">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="내 그림책을 아마존에서 실물로 · 1기 모집">
-<meta name="twitter:description" content="4주 그림책 강의 · 2027년 1월 12일 개강 · $79">
+<meta name="twitter:description" content="4주 그림책 강의 · 2027년 1월 12일 개강 · 1기 특가 $79">
 <meta name="twitter:image" content="https://books.lihallc.com/og.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -122,6 +126,8 @@
   .price{text-align:center;padding:32px 22px}
   .price .kicker{margin-bottom:4px}
   .amount{font-family:var(--en);font-size:2.8rem;line-height:1.2;color:var(--ink)}
+  .amount .was{margin-right:6px;font-size:1.5rem;color:var(--taupe);text-decoration-thickness:1.5px;vertical-align:.35em}
+  .deal{margin-top:2px;font-size:.86rem;font-weight:500;color:var(--rose-dark)}
   .terms{list-style:none;margin:16px 0 22px;font-size:.95rem;line-height:1.7}
   .terms li + li{margin-top:6px}
   .terms .refund{color:var(--rose-dark);font-weight:500}
@@ -130,8 +136,6 @@
     box-shadow:0 2px 8px -2px rgba(42,58,74,.12);transition:background .18s}
   .pay:hover{background:var(--rose-dark)}
   .pay:focus-visible{outline:3px solid var(--denim);outline-offset:3px}
-  .status{margin-top:12px;font-size:.86rem;color:var(--rose-dark);text-align:center}
-  .status:empty{margin-top:0}
 
   /* FAQ */
   .faq-list{margin-top:12px}
@@ -222,22 +226,22 @@
     <h2 id="how-h">수강 방법</h2>
     <ul class="dots card">
       <li>영상은 유튜브 비공개로 올려요. 초대한 이메일로만 보실 수 있어요.</li>
-      <li>결제 후 시청용 이메일(구글 계정)을 받아요. 구글 계정은 지금 쓰시는 이메일로도 만들 수 있어요.</li>
-      <li>개강 전까지 미드저니와 클로드에 가입해 주세요.</li>
+      <li>결제할 때 시청용 이메일(구글 계정)을 입력해 주세요. 구글 계정은 지금 쓰시는 이메일로도 만들 수 있어요.</li>
+      <li>개강 전까지 미드저니(유료 플랜 필요)와 클로드에 가입해 주세요.</li>
     </ul>
   </section>
 
   <section class="price card" id="apply" aria-labelledby="price-h">
     <p class="kicker">1기 · 2027년 1월 12일 개강</p>
     <h2 id="price-h" class="sr-only">가격과 신청</h2>
-    <p class="amount">$79</p>
+    <p class="amount"><span class="sr-only">정가 </span><s class="was">$99</s> <span class="sr-only">1기 가격 </span>$79</p>
+    <p class="deal">1기 특가 · 2기부터 $99</p>
     <ul class="terms">
       <li>모집 마감 <b>2027년 1월 2일(토)</b></li>
       <li>영상 강의 4편 + 줌 라이브 2회 + 자료</li>
       <li class="refund">5명이 모이지 않으면 전액 환불해 드립니다.</li>
     </ul>
-    <a class="pay" data-pay href="STRIPE_LINK_HERE" target="_blank" rel="noopener">1기 신청하기</a>
-    <p class="status" id="pay-status" role="status" aria-live="polite"></p>
+    <a class="pay" data-pay href="#apply">1기 신청하기</a>
   </section>
 
   <section class="faq" aria-labelledby="faq-h">
@@ -266,20 +270,11 @@
 </main>
 
 <script>
-  /* Payment: paste the Stripe Payment Link here. This is the only line to change. */
-  const STRIPE_LINK = 'STRIPE_LINK_HERE';
-
-  const payStatus = document.getElementById('pay-status');
+  /* Every "1기 신청하기" button opens STRIPE_LINK (set at the top of this file) in the same tab. */
   document.querySelectorAll('a[data-pay]').forEach(a => {
     a.href = STRIPE_LINK;
-    a.addEventListener('click', e => {
-      if (STRIPE_LINK.startsWith('STRIPE_LINK')) {
-        // Placeholder still in place: don't send anyone to a broken link.
-        e.preventDefault();
-        payStatus.textContent = '신청 링크를 준비하고 있어요. 곧 열려요.';
-        return;
-      }
-      if (typeof gtag === 'function') gtag('event', 'course_checkout_click', {cohort: 1});
+    a.addEventListener('click', () => {
+      if (typeof gtag === 'function') gtag('event', 'course_checkout_click', {cohort: 1, transport_type: 'beacon'});
     });
   });
 </script>
