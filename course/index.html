@@ -2,15 +2,286 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<!-- /course/ is the permanent course page URL (intro + payment / recordings).
-     Until that page exists, it sends visitors to /waitlist/, keeping any ?utm_ query. -->
-<title>그림책 강의 | Liha Books</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://books.lihallc.com/waitlist/">
-<meta http-equiv="refresh" content="0; url=/waitlist/">
-<script>location.replace('/waitlist/' + location.search + location.hash);</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-STR03MW9GG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-STR03MW9GG');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>내 그림책을 아마존에서 실물로 · 1기 모집 | Liha Books</title>
+<meta name="description" content="4주 그림책 강의. 미드저니·클로드·피그마로 그림책을 만들어 아마존 KDP 출간까지. 2027년 1월 12일 개강, $79.">
+<link rel="canonical" href="https://books.lihallc.com/course/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<!-- Open Graph (Threads, KakaoTalk, iMessage, Facebook) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Liha Books">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://books.lihallc.com/course/">
+<meta property="og:title" content="내 그림책을 아마존에서 실물로 · 1기 모집">
+<meta property="og:description" content="4주 그림책 강의 · 2027년 1월 12일 개강 · $79">
+<meta property="og:image" content="https://books.lihallc.com/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="그림책 Two Languages in My Heart 표지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="내 그림책을 아마존에서 실물로 · 1기 모집">
+<meta name="twitter:description" content="4주 그림책 강의 · 2027년 1월 12일 개강 · $79">
+<meta name="twitter:image" content="https://books.lihallc.com/og.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* Tokens and base styles copied from /waitlist/ on purpose (no shared file). */
+  :root{
+    --paper:#F5EFE4;
+    --ink:#2A3A4A;
+    --rose:#CE8095;
+    --rose-deep:#A35870;
+    --rose-dark:#8F4C61;
+    --denim-deep:#587491;
+    --denim:#7C97B3;
+    --taupe:#6F6255;
+    --wash:#EAE0CE;
+    --muted:#5d5348;
+    --en:Georgia,'Times New Roman',serif;
+    --ko:'Noto Serif KR',serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--ko);line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all}
+  .bloom{position:fixed;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0}
+  .bloom.a{width:420px;height:420px;background:var(--denim);top:-170px;right:-150px;opacity:.22}
+  .bloom.b{width:380px;height:380px;background:#D8C7A8;bottom:-180px;left:-160px;opacity:.30}
+  main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:56px 20px 72px}
+
+  .foot{margin-top:48px;text-align:center;font-family:var(--en);letter-spacing:.22em;text-transform:uppercase;font-size:.7rem}
+  .foot a{color:var(--taupe);text-decoration:none}
+  .foot a:hover{color:var(--ink)}
+
+  /* top */
+  .kicker{text-align:center;font-size:.86rem;font-weight:500;color:var(--rose-dark);margin-bottom:10px}
+  h1{font-weight:700;font-size:clamp(1.6rem,6.4vw,2.2rem);line-height:1.35;text-align:center}
+  .desc{margin:16px auto 0;max-width:460px;text-align:center;font-size:1rem;color:var(--muted);line-height:1.75}
+  .format{display:table;margin:18px auto 0;padding:7px 16px;border-radius:40px;background:var(--wash);
+    font-size:.88rem;color:var(--ink);text-align:center}
+
+  /* paperback book, same as /waitlist/ */
+  .book{margin:34px auto 0;text-align:center}
+  .book a{display:inline-block;position:relative;border-radius:2px;transition:transform .25s ease}
+  .book a:hover{transform:translateY(-3px)}
+  .book a:focus-visible{outline:3px solid var(--denim);outline-offset:4px}
+  .book img{display:block;width:130px;height:130px;object-fit:cover;border-radius:2px;
+    box-shadow:0 1px 2px rgba(42,58,74,.12),0 12px 22px -12px rgba(42,58,74,.4)}
+  .book a::before{content:"";position:absolute;top:0;bottom:0;left:5px;width:1px;
+    background:rgba(0,0,0,.08);box-shadow:1px 0 0 rgba(255,255,255,.35);pointer-events:none}
+  .book-label{margin-top:16px;font-size:.82rem;font-weight:500;color:var(--rose-dark)}
+
+  /* sections */
+  section{margin-top:56px}
+  h2{font-size:1.22rem;font-weight:700;line-height:1.45;margin-bottom:6px}
+  .lead{font-size:.95rem;color:var(--muted);margin-bottom:18px}
+  .card{background:rgba(255,255,255,.5);border:1px solid rgba(124,151,179,.28);
+    border-radius:18px;padding:24px 20px;box-shadow:0 20px 50px -30px rgba(42,58,74,.4)}
+
+  .why{text-align:center}
+  .why p{font-size:1rem;color:var(--muted);line-height:1.8}
+  .why .together{margin:14px 0;font-size:1.15rem;font-weight:700;color:var(--ink);line-height:1.6}
+  .why .me{margin-top:14px;display:inline-block;padding:7px 16px;border-radius:18px;background:var(--wash);
+    font-size:.9rem;color:var(--ink)}
+
+  .weeks{list-style:none}
+  .weeks li{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:16px 0;border-top:1px solid rgba(42,58,74,.1)}
+  .weeks li:first-child{border-top:0;padding-top:0}
+  .weeks li:last-child{padding-bottom:0}
+  .when{font-size:.82rem;font-weight:500;color:var(--rose-dark);padding-top:2px}
+  .what b{display:block;font-weight:700}
+  .what span{display:block;margin-top:2px;font-size:.92rem;color:var(--muted)}
+
+  .lives{display:grid;gap:14px}
+  .live .name{font-weight:700}
+  .live .len{font-weight:400;font-size:.88rem;color:var(--taupe);margin-left:6px}
+  .live .time{margin-top:8px;font-size:.92rem;line-height:1.7}
+  .live .time span{display:block}
+  .live .note{margin-top:8px;font-size:.92rem;color:var(--muted)}
+  .aside{margin-top:14px;font-size:.9rem;color:var(--muted);line-height:1.75}
+
+  .dots{list-style:none}
+  .dots li{position:relative;padding-left:18px;margin-top:10px;font-size:.98rem}
+  .dots li:first-child{margin-top:0}
+  .dots li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--rose)}
+  .dots .sm{display:block;font-size:.88rem;color:var(--muted)}
+
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* price */
+  .price{text-align:center;padding:32px 22px}
+  .price .kicker{margin-bottom:4px}
+  .amount{font-family:var(--en);font-size:2.8rem;line-height:1.2;color:var(--ink)}
+  .terms{list-style:none;margin:16px 0 22px;font-size:.95rem;line-height:1.7}
+  .terms li + li{margin-top:6px}
+  .terms .refund{color:var(--rose-dark);font-weight:500}
+  .pay{display:block;width:100%;font-family:var(--ko);font-size:1.02rem;font-weight:500;text-align:center;text-decoration:none;
+    background:var(--rose-deep);color:#fff;border:0;padding:15px 20px;border-radius:40px;cursor:pointer;
+    box-shadow:0 2px 8px -2px rgba(42,58,74,.12);transition:background .18s}
+  .pay:hover{background:var(--rose-dark)}
+  .pay:focus-visible{outline:3px solid var(--denim);outline-offset:3px}
+  .status{margin-top:12px;font-size:.86rem;color:var(--rose-dark);text-align:center}
+  .status:empty{margin-top:0}
+
+  /* FAQ */
+  .faq-list{margin-top:12px}
+  .faq details{border-top:1px solid rgba(42,58,74,.12)}
+  .faq details:last-child{border-bottom:1px solid rgba(42,58,74,.12)}
+  .faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;
+    min-height:52px;padding:12px 0;font-weight:500;cursor:pointer}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border-right:1.5px solid var(--taupe);
+    border-bottom:1.5px solid var(--taupe);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+  .faq details[open] summary::after{transform:rotate(225deg) translateY(-1px)}
+  .faq summary:focus-visible{outline:2px solid var(--denim);outline-offset:2px}
+  .faq details p{padding:0 0 16px;font-size:.95rem;color:var(--muted);line-height:1.75}
+  .faq a{color:var(--denim-deep)}
+
+  @media(min-width:640px){
+    main{padding-top:80px}
+    .card{padding:28px 30px}
+    .price{padding:40px 32px}
+    .book img{width:160px;height:160px}
+  }
+</style>
 </head>
 <body>
-<p><a href="/waitlist/">그림책 강의 모집 알림 페이지로 이동</a></p>
+<div class="bloom a"></div>
+<div class="bloom b"></div>
+
+<main>
+  <p class="kicker">1기 모집 · 2027년 1월</p>
+  <h1>내 그림책을<br>아마존에서 실물로</h1>
+  <p class="desc">미드저니·클로드·피그마로 4주 만에<br>그림책을 만들어 아마존 KDP에 출간해요.</p>
+  <p class="format">1월 12일 개강 · 4주 · $79</p>
+
+  <figure class="book">
+    <a href="https://www.amazon.com/dp/B0HJD826DJ" target="_blank" rel="noopener" aria-label="아마존에서 Two Languages in My Heart 보기 (새 탭)" onclick="if (typeof gtag === 'function') gtag('event', 'buy_amazon_click', {from: 'course'});">
+      <img src="/cover.jpg" alt="그림책 Two Languages in My Heart 표지" width="1200" height="1200">
+    </a>
+    <figcaption>
+      <p class="book-label">이 방법으로 만든 제 책</p>
+    </figcaption>
+  </figure>
+
+  <section class="why" aria-labelledby="why-h">
+    <h2 id="why-h">끝까지 가는 4주</h2>
+    <p>그림책은 혼자 배우면 대부분 중간에 멈춰요.<br>그래서 이 강의는 4주 동안</p>
+    <p class="together">같이 쓰고, 같이 만들고,<br>같이 출간해요.</p>
+    <p class="me">저도 리하 2권을 같은 속도로 만들어요.</p>
+  </section>
+
+  <section aria-labelledby="weeks-h">
+    <h2 id="weeks-h">4주 구성</h2>
+    <p class="lead">매주 영상 강의(VOD) 1편이 열려요.</p>
+    <ol class="weeks card">
+      <li><span class="when">개강 전</span><span class="what"><b>VOD 1 · 스토리</b><span>클로드로 아이디어를 페이지별 원고로</span></span></li>
+      <li><span class="when">1주차</span><span class="what"><b>VOD 2 · 그림</b><span>미드저니로 캐릭터 만들기, 일관성 지키기, 장면 그리기</span></span></li>
+      <li><span class="when">2주차</span><span class="what"><b>VOD 3 · 레이아웃</b><span>피그마로 판형, 텍스트, 표지</span></span></li>
+      <li><span class="when">3주차</span><span class="what"><b>VOD 4 · 출간</b><span>KDP 업로드, 프루프 확인, 출간</span></span></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="live-h">
+    <h2 id="live-h">줌 라이브 2회</h2>
+    <p class="lead">두 번 모두 녹화본을 드려요.</p>
+    <div class="lives">
+      <div class="live card">
+        <p class="name">개강 라이브<span class="len">2시간</span></p>
+        <p class="time"><span>1월 12일(화) PT 저녁 7시 / ET 밤 10시</span><span>한국 1월 13일(수) 낮 12시</span></p>
+        <p class="note">왜 만드는지 함께 나누고, 그 자리에서 스토리를 써요.</p>
+      </div>
+      <div class="live card">
+        <p class="name">Q&amp;A 라이브<span class="len">60분</span></p>
+        <p class="time"><span>2월 2일(화) PT 저녁 7시 / ET 밤 10시</span><span>한국 2월 3일(수) 낮 12시</span></p>
+      </div>
+    </div>
+    <p class="aside">라이브 시간이 맞지 않아도 녹화본으로 모두 들으실 수 있어요. 질문을 미리 보내주시면 Q&amp;A에서 답해 드려요.</p>
+  </section>
+
+  <section aria-labelledby="kit-h">
+    <h2 id="kit-h">함께 드리는 자료</h2>
+    <ul class="dots card">
+      <li>프롬프트 모음<span class="sm">클로드·미드저니</span></li>
+      <li>피그마 그림책 템플릿</li>
+      <li>KDP 출간 체크리스트</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="how-h">
+    <h2 id="how-h">수강 방법</h2>
+    <ul class="dots card">
+      <li>영상은 유튜브 비공개로 올려요. 초대한 이메일로만 보실 수 있어요.</li>
+      <li>결제 후 시청용 이메일(구글 계정)을 받아요. 구글 계정은 지금 쓰시는 이메일로도 만들 수 있어요.</li>
+      <li>개강 전까지 미드저니와 클로드에 가입해 주세요.</li>
+    </ul>
+  </section>
+
+  <section class="price card" id="apply" aria-labelledby="price-h">
+    <p class="kicker">1기 · 2027년 1월 12일 개강</p>
+    <h2 id="price-h" class="sr-only">가격과 신청</h2>
+    <p class="amount">$79</p>
+    <ul class="terms">
+      <li>모집 마감 <b>2027년 1월 2일(토)</b></li>
+      <li>영상 강의 4편 + 줌 라이브 2회 + 자료</li>
+      <li class="refund">5명이 모이지 않으면 전액 환불해 드립니다.</li>
+    </ul>
+    <a class="pay" data-pay href="STRIPE_LINK_HERE" target="_blank" rel="noopener">1기 신청하기</a>
+    <p class="status" id="pay-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <div class="faq-list">
+      <details>
+        <summary>그림을 못 그려도 되나요?</summary>
+        <p>네. 그림은 미드저니로 만들어요. 손으로 그릴 일은 없어요. 원하는 장면을 글로 설명하는 방법부터 같이 해요.</p>
+      </details>
+      <details>
+        <summary>영어를 잘 못해도 되나요?</summary>
+        <p>괜찮아요. 강의는 한국어로 진행해요. 미드저니·클로드에 쓰는 프롬프트는 모음으로 드리고, 영어로 된 KDP 화면은 체크리스트를 보며 하나씩 따라 하시면 돼요.</p>
+      </details>
+      <details>
+        <summary>라이브에 못 오면요?</summary>
+        <p>녹화본으로 모두 들으실 수 있어요. 질문을 미리 보내주시면 Q&amp;A 라이브에서 답해 드려요.</p>
+      </details>
+      <details>
+        <summary>환불은 어떻게 되나요?</summary>
+        <p>1월 2일 모집 마감까지 5명이 모이지 않으면 전액 환불해 드립니다. 그 밖의 경우는 <a href="mailto:hello@lihallc.com">hello@lihallc.com</a>으로 문의해 주세요.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer class="foot"><a href="/">Liha Books</a></footer>
+</main>
+
+<script>
+  /* Payment: paste the Stripe Payment Link here. This is the only line to change. */
+  const STRIPE_LINK = 'STRIPE_LINK_HERE';
+
+  const payStatus = document.getElementById('pay-status');
+  document.querySelectorAll('a[data-pay]').forEach(a => {
+    a.href = STRIPE_LINK;
+    a.addEventListener('click', e => {
+      if (STRIPE_LINK.startsWith('STRIPE_LINK')) {
+        // Placeholder still in place: don't send anyone to a broken link.
+        e.preventDefault();
+        payStatus.textContent = '신청 링크를 준비하고 있어요. 곧 열려요.';
+        return;
+      }
+      if (typeof gtag === 'function') gtag('event', 'course_checkout_click', {cohort: 1});
+    });
+  });
+</script>
 </body>
 </html>
