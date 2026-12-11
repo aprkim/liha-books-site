@@ -46,15 +46,13 @@ The Command Center project reads it each weekday morning to plan April's day.
 - Security decisions: keep Auto mode for everyday site and copy work, and switch to Ask for sign-ins, payments, production data, or long unattended runs. `Read(//Users/aprkim/**)` stays; April decided reading is fine.
 
 ## Unfinished
-- **/course/ sales page for cohort 1 (11 Dec 2026), built, not committed yet.** `course/index.html` is no longer a redirect: label "1기 모집 · 2027년 1월", headline "내 그림책을 아마존에서 실물로", why-together section, 4-week VOD plan, 2 Zoom lives (1/12 and 2/2, PT 7pm / ET 10pm / KST next day noon), materials, how to watch (private YouTube), $79, closes 2027-01-02, "5명이 모이지 않으면 전액 환불", FAQ (4). OG title "내 그림책을 아마존에서 실물로 · 1기 모집". Styles are copied from /waitlist/ (no shared file). /waitlist/ untouched.
-  - Payment button "1기 신청하기" reads one constant: `const STRIPE_LINK = 'STRIPE_LINK_HERE';` near the bottom of `course/index.html`. While it's the placeholder, clicking shows "신청 링크를 준비하고 있어요. 곧 열려요." and goes nowhere. GA: `course_checkout_click`.
-  - `marketing/recruit-email.md (not tracked by git, so it stays private)`: recruit email (2 subject options) and the 12/29 reminder for the waitlist.
+- **/course/ cohort 1 sales page:** live since 11 Dec 2026 (6ee71e0). Update (11 Dec, waiting on "go"): price shows ~~$99~~ $79 with "1기 특가 · 2기부터 $99", the "1기 신청하기" button opens the Stripe Payment Link in the same tab (one constant `STRIPE_LINK` at the top of `course/index.html`), "결제할 때 시청용 이메일 입력", "미드저니(유료 플랜 필요)", OG description "4주 그림책 강의 · 2027년 1월 12일 개강 · 1기 특가 $79". GA: `course_checkout_click`. /waitlist/ untouched.
+- Recruit email + 12/29 reminder for the 32 waitlist people: `marketing/recruit-email.md` (kept out of git so it isn't public on the site).
 
 ## Next step
-April creates the Stripe Payment Link for $79 (collect the viewing Gmail address at checkout), pastes it into `STRIPE_LINK` in `course/index.html`, says "go" to commit and push, then sends the recruit email in `marketing/recruit-email.md (not tracked by git, so it stays private)` to the 명단 list. Reminder goes out 29 Dec 2026.
+After the push, open https://books.lihallc.com/course/ on a phone, tap "1기 신청하기", and check the Stripe page asks for the viewing email. Then send the recruit email from `marketing/recruit-email.md` to the 명단 list. Reminder goes out 29 Dec 2026.
 
 ## Blockers
-- Stripe Payment Link for the course ($79) from April.
 - Goodreads author claim is waiting on approval. After approval, add the Goodreads author URL to `author.sameAs` in the JSON-LD.
 - The Spotify infringement report on the spam episode (6CkSFrUsLxaFibrOJknfgQ) is waiting on Spotify. Once the episode is removed, use Google's "Remove outdated content" tool.
 - The Sori Blocks App Store link "doesn't open" for April, but the app is live and the link is correct. Next: April says where she opened it and what she saw.
