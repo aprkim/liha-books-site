@@ -238,6 +238,8 @@
   .review .who{display:block;font-size:.84rem;color:var(--ink)}
   .review .src{display:block;margin-top:4px;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe)}
   .review .src .dot{color:rgba(138,124,110,.45)}
+  /* Phones show the first 4 reviews; the Amazon link below covers the rest. */
+  @media(max-width:719.98px){.reviews-grid .review:nth-child(n+5){display:none}}
   .reviews-more{text-align:center;margin-top:30px;font-family:var(--en);font-size:.9rem}
   .reviews-more a{color:var(--denim);text-decoration:none}
   .reviews-more a:hover{text-decoration:underline}
@@ -489,15 +491,21 @@
     { en: 'I ended up being teary-eyed and blubbery when I was reading it aloud to my son.',
       ko: '아들에게 소리 내어 읽어주다가 눈물이 났어요.',
       name: 'Sharon', role: 'raising a half-Korean son', src: 'US' },
-    { en: 'You can really tell a mom wrote this…',
-      ko: '엄마가 쓴 책이라는 게 느껴져요.',
-      name: 'Yoori', src: 'Canada' },
+    { en: "It's especially helpful for explaining that we speak Korean to Halmoni via video call.",
+      ko: '할머니와 영상통화할 때 왜 한국어로 말하는지 설명하는 데 특히 도움이 됐어요.',
+      name: 'Susan', role: 'raising a trilingual son', src: 'US' },
     { en: 'Great to share with our granddaughter who will be bilingual. Highly recommend!!',
       ko: '이중언어로 자랄 손녀와 함께 읽기 좋아요. 강력 추천합니다!',
       name: 'Davy', role: 'grandparent', src: 'US' },
-    { en: 'A heartwarming book to read with bilingual children.',
-      ko: '이중언어 아이와 함께 읽는 따뜻한 책.',
-      name: 'Sue', src: 'Canada' },
+    { en: "My 7 year old son, who's never heard or seen Korean, absolutely loved trying to pronounce the words.",
+      ko: '한국어를 처음 접한 일곱 살 아들이 단어를 소리 내 읽어보며 정말 좋아했어요.',
+      name: 'Cactus Jack', role: 'parent of a 7-year-old', src: 'US' },
+    { en: 'You can really tell a mom wrote this…',
+      ko: '엄마가 쓴 책이라는 게 느껴져요.',
+      name: 'Yoori', src: 'Canada' },
+    { en: 'The list of words at the end is a great bonus.',
+      ko: '마지막 단어 목록도 큰 보너스예요.',
+      name: 'R.S', role: 'mom of a daughter', src: 'US' },
   ];
   const STAR = 'M8.5 1.2l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L4 15l.9-5L1.3 6.5l5-.7z';
   const STARS_SVG = '<svg class="stars" viewBox="0 0 92 17" role="img" aria-label="5 out of 5 stars" fill="currentColor">'
