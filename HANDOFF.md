@@ -20,14 +20,18 @@ The Command Center project reads it each weekday morning to plan April's day.
   - GA event: `course_waitlist_submit`.
 - **Reviews**
   - Two-line attribution: name and role, then "AMAZON REVIEW · US/CANADA" (033e07c).
-  - Names and roles come only from what's on Amazon: Sharon, *raising a half-Korean son*; Yoori; Davy, *grandparent*; Sue (9413206, 3ab3da2).
+  - Names and roles come only from what's on Amazon (9413206, 3ab3da2).
+  - Six cards since 10 Dec 2026 (2b17e47): Sharon, Susan / Davy, Cactus Jack / Yoori, R.S. Sue was dropped. Phones show only the first 4; the "Read all reviews on Amazon" link covers the rest. Cards live in the `REVIEWS` array in index.html.
   - On desktop, the attribution sits at the bottom of each card, so cards side by side line up (3700be7).
   - April decided reviewer permission isn't needed for public Amazon reviews. If a reviewer asks, take their name or quote down right away.
 - **Buy buttons**
   - Hero cleanup: one accent color, series label above the headline, "Buy on Amazon · $12.99" (f903740).
   - The Peek inside button now matches the hero button (daa1eb0).
   - "In Canada? Buy on Amazon.ca" is under both buttons (bfb6e00, aca38a6).
-- Signup card copy is English-first, with a Korean subheading (51619c9).
+- Signup card copy is English-first, with a Korean subheading (51619c9). Shortened on 10 Dec 2026 (3c06623): "Free printable: Liha's first 12 Korean words. No Korean needed."
+- **English waitlist (10 Dec 2026):** https://books.lihallc.com/waitlist/en/ (a62eae5), same Google Form as the Korean page; English answer values (US / Canada / Other, Yes / Maybe / No) tell the rows apart. GA `course_waitlist_submit` gets `lang: 'en'`. Title is Georgia italic (0c2e19f); April finds it off and still has to pick a font (A Noto Serif like the Korean page, B Lora, C Fraunces + Source Serif). `/course/en/` redirects to `/waitlist/en/` keeping ?utm_ (d2b5e73).
+- **Response sheet dashboard (10 Dec 2026, done by April):** 명단 tab formula is split in two cells: A1 `={'Form Responses 1'!A1:F1}`, A2 `=SORTN(SORT(FILTER(...)), 9^9, 2, 2, TRUE)` (one row per email, latest answer). A **Summary** tab (first tab) counts people from 명단: total, English page, where, $99 answer, why, hardest part, plus typed 기타 reasons and cities. All counts skip `waitlist-test@lihallc.com`. A new answer choice on the pages needs a new line in the Summary formula.
+- Instagram bio links cleaned up (no ?utm_ in the visible link).
 - Earlier: Book JSON-LD, the Peek inside video (a3b517b), the footer Instagram link (dbe4e9e), the first reviews section (bbfea18), aprkim.com and lihallc.com updates, and the Puddle copy change (onpuddle 95e99d0).
 - **Security cleanup (outside this repo, 9 Dec 2026)**
   - `~/.claude/settings.json`: allow rules cut from 494 to 25 read-only ones, and `skipDangerousModePermissionPrompt` removed. Backups are `*.bak-20261209`.
@@ -42,12 +46,15 @@ The Command Center project reads it each weekday morning to plan April's day.
 - Security decisions: keep Auto mode for everyday site and copy work, and switch to Ask for sign-ins, payments, production data, or long unattended runs. `Read(//Users/aprkim/**)` stays; April decided reading is fine.
 
 ## Unfinished
-(none)
+- **/course/ sales page for cohort 1 (11 Dec 2026), built, not committed yet.** `course/index.html` is no longer a redirect: label "1기 모집 · 2027년 1월", headline "내 그림책을 아마존에서 실물로", why-together section, 4-week VOD plan, 2 Zoom lives (1/12 and 2/2, PT 7pm / ET 10pm / KST next day noon), materials, how to watch (private YouTube), $79, closes 2027-01-02, "5명이 모이지 않으면 전액 환불", FAQ (4). OG title "내 그림책을 아마존에서 실물로 · 1기 모집". Styles are copied from /waitlist/ (no shared file). /waitlist/ untouched.
+  - Payment button "1기 신청하기" reads one constant: `const STRIPE_LINK = 'STRIPE_LINK_HERE';` near the bottom of `course/index.html`. While it's the placeholder, clicking shows "신청 링크를 준비하고 있어요. 곧 열려요." and goes nowhere. GA: `course_checkout_click`.
+  - `marketing/recruit-email.md (not tracked by git, so it stays private)`: recruit email (2 subject options) and the 12/29 reminder for the waitlist.
 
 ## Next step
-Post https://books.lihallc.com/waitlist/ on Threads. Check that the preview shows "내가 만든 그림책, 아마존에서 실물로 받아보기" / "2027년 1월 그림책 강의 · 모집 시작 알림 받기" and the book cover. Then check the 명단 tab in the response sheet for the first real signups.
+April creates the Stripe Payment Link for $79 (collect the viewing Gmail address at checkout), pastes it into `STRIPE_LINK` in `course/index.html`, says "go" to commit and push, then sends the recruit email in `marketing/recruit-email.md (not tracked by git, so it stays private)` to the 명단 list. Reminder goes out 29 Dec 2026.
 
 ## Blockers
+- Stripe Payment Link for the course ($79) from April.
 - Goodreads author claim is waiting on approval. After approval, add the Goodreads author URL to `author.sameAs` in the JSON-LD.
 - The Spotify infringement report on the spam episode (6CkSFrUsLxaFibrOJknfgQ) is waiting on Spotify. Once the episode is removed, use Google's "Remove outdated content" tool.
 - The Sori Blocks App Store link "doesn't open" for April, but the app is live and the link is correct. Next: April says where she opened it and what she saw.
