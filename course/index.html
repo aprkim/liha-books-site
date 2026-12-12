@@ -73,6 +73,9 @@
   .desc{margin:16px auto 0;max-width:460px;text-align:center;font-size:1rem;color:var(--muted);line-height:1.75}
   .format{display:table;margin:18px auto 0;padding:7px 16px;border-radius:40px;background:var(--wash);
     font-size:.88rem;color:var(--ink);text-align:center}
+  .format .tag{color:var(--rose-dark);font-weight:500}
+  .format s{margin-left:.45em;color:var(--taupe);text-decoration-thickness:1px}
+  .format b{margin-left:.35em;font-weight:700}
 
   /* paperback book, same as /waitlist/ */
   .book{margin:34px auto 0;text-align:center}
@@ -118,7 +121,7 @@
   .dots li{position:relative;padding-left:18px;margin-top:10px;font-size:.98rem}
   .dots li:first-child{margin-top:0}
   .dots li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--rose)}
-  .dots .sm{display:block;font-size:.88rem;color:var(--muted)}
+  .dots .sm{font-size:.88rem;color:var(--muted)}
 
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -157,6 +160,35 @@
     .price{padding:40px 32px}
     .book img{width:160px;height:160px}
   }
+  /* Desktop: wider column, larger type, cards side by side. Phones are unchanged. */
+  @media(min-width:900px){
+    main{max-width:820px;padding-top:96px}
+    .kicker{font-size:.95rem}
+    h1{font-size:2.9rem;line-height:1.3}
+    .desc{max-width:none;font-size:1.12rem}
+    .format{font-size:.95rem}
+    .book img{width:180px;height:180px}
+    section{margin-top:84px}
+    h2{font-size:1.5rem}
+    .lead{font-size:1.02rem;margin-bottom:22px}
+    .why p{font-size:1.1rem}
+    .why .together{font-size:1.55rem}
+    .why .me{font-size:.98rem}
+    .weeks li{grid-template-columns:96px 1fr;gap:16px;padding:20px 0}
+    .when{font-size:.92rem}
+    .what b{font-size:1.08rem}
+    .what span{font-size:1rem}
+    .lives{grid-template-columns:1fr 1fr;gap:20px}
+    .live .time,.live .note{font-size:1rem}
+    .aside{font-size:.98rem}
+    .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:84px}
+    .pair section{margin-top:0;display:flex;flex-direction:column}
+    .pair .card{flex:1}
+    .dots li{font-size:1.02rem}
+    .price{max-width:540px;margin-left:auto;margin-right:auto}
+    .faq summary{font-size:1.05rem}
+    .faq details p{font-size:1rem}
+  }
 </style>
 </head>
 <body>
@@ -167,7 +199,7 @@
   <p class="kicker">1기 모집 · 2027년 1월</p>
   <h1>내 그림책을<br>아마존에서 실물로</h1>
   <p class="desc">미드저니·클로드·피그마로 4주 만에<br>그림책을 만들어 아마존 KDP에 출간해요.</p>
-  <p class="format">1월 12일 개강 · 4주 · $79</p>
+  <p class="format">1월 12일 개강 · 4주 · <span class="tag">1기 특가</span><s aria-label="정가 $99">$99</s><b>$79</b></p>
 
   <figure class="book">
     <a href="https://www.amazon.com/dp/B0HJD826DJ" target="_blank" rel="noopener" aria-label="아마존에서 Two Languages in My Heart 보기 (새 탭)" onclick="if (typeof gtag === 'function') gtag('event', 'buy_amazon_click', {from: 'course'});">
@@ -213,10 +245,11 @@
     <p class="aside">라이브 시간이 맞지 않아도 녹화본으로 모두 들으실 수 있어요. 질문을 미리 보내주시면 Q&amp;A에서 답해 드려요.</p>
   </section>
 
+  <div class="pair">
   <section aria-labelledby="kit-h">
     <h2 id="kit-h">함께 드리는 자료</h2>
     <ul class="dots card">
-      <li>프롬프트 모음<span class="sm">클로드·미드저니</span></li>
+      <li>프롬프트 모음 <span class="sm">(클로드·미드저니)</span></li>
       <li>피그마 그림책 템플릿</li>
       <li>KDP 출간 체크리스트</li>
     </ul>
@@ -230,6 +263,7 @@
       <li>개강 전까지 미드저니(유료 플랜 필요)와 클로드에 가입해 주세요.</li>
     </ul>
   </section>
+  </div>
 
   <section class="price card" id="apply" aria-labelledby="price-h">
     <p class="kicker">1기 · 2027년 1월 12일 개강</p>
