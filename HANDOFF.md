@@ -46,11 +46,11 @@ The Command Center project reads it each weekday morning to plan April's day.
 - Security decisions: keep Auto mode for everyday site and copy work, and switch to Ask for sign-ins, payments, production data, or long unattended runs. `Read(//Users/aprkim/**)` stays; April decided reading is fine.
 
 ## Unfinished
-- **/course/ cohort 1 sales page:** live since 11 Dec 2026 (6ee71e0). Update (11 Dec, waiting on "go"): price shows ~~$99~~ $79 with "1기 특가 · 2기부터 $99", the "1기 신청하기" button opens the Stripe Payment Link in the same tab (one constant `STRIPE_LINK` at the top of `course/index.html`), "결제할 때 시청용 이메일 입력", "미드저니(유료 플랜 필요)", OG description "4주 그림책 강의 · 2027년 1월 12일 개강 · 1기 특가 $79". GA: `course_checkout_click`. /waitlist/ untouched.
+- **/course/ cohort 1 sales page:** live since 11 Dec 2026 (6ee71e0). Checkout went live 12 Dec 2026 (353d3a9, 11bc249): price shows ~~$99~~ $79 with "1기 특가 · 2기부터 $99", and the top pill reads "1월 12일 개강 · 4주 · 1기 특가 ~~$99~~ $79". The "1기 신청하기" button opens the Stripe Payment Link in the same tab (one constant `STRIPE_LINK` at the top of `course/index.html`). Also: "결제할 때 시청용 이메일 입력", "미드저니(유료 플랜 필요)", 프롬프트 모음 (클로드·미드저니) on one line, OG description "4주 그림책 강의 · 2027년 1월 12일 개강 · 1기 특가 $79". Desktop (900px+) has a wider 820px layout with live cards and 자료/수강 방법 side by side; mobile is unchanged. GA: `course_checkout_click`. /waitlist/ untouched. Still to do: the phone test of the Stripe page (see Next step).
 - Recruit email + 12/29 reminder for the 32 waitlist people: `marketing/recruit-email.md` (kept out of git so it isn't public on the site).
 
 ## Next step
-After the push, open https://books.lihallc.com/course/ on a phone, tap "1기 신청하기", and check the Stripe page asks for the viewing email. Then send the recruit email from `marketing/recruit-email.md` to the 명단 list. Reminder goes out 29 Dec 2026.
+Open https://books.lihallc.com/course/ on a phone, tap "1기 신청하기", and check the Stripe page asks for the viewing email. Then send the recruit email from `marketing/recruit-email.md` to the 명단 list. Reminder goes out 29 Dec 2026.
 
 ## Blockers
 - Goodreads author claim is waiting on approval. After approval, add the Goodreads author URL to `author.sameAs` in the JSON-LD.
