@@ -11,7 +11,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>내가 만든 그림책, 아마존에서 실물로 받아보기 | Liha Books</title>
-<meta name="description" content="2027년 1월 그림책 강의. 미드저니·클로드·피그마로 만들어 아마존 KDP 출간까지, 제가 한 그대로. 모집이 시작되면 제일 먼저 알려드려요.">
+<meta name="description" content="그림책 강의. 미드저니·클로드·피그마로 만들어 아마존 KDP 출간까지, 제가 한 그대로. 다음 모집이 시작되면 가장 먼저 알려 드려요.">
 <link rel="canonical" href="https://books.lihallc.com/waitlist/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://books.lihallc.com/waitlist/">
 <meta property="og:title" content="내가 만든 그림책, 아마존에서 실물로 받아보기">
-<meta property="og:description" content="2027년 1월 그림책 강의 · 모집 시작 알림 받기">
+<meta property="og:description" content="그림책 강의 · 다음 모집 알림 받기">
 <meta property="og:image" content="https://books.lihallc.com/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 <meta property="og:image:alt" content="그림책 Two Languages in My Heart 표지">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="내가 만든 그림책, 아마존에서 실물로 받아보기">
-<meta name="twitter:description" content="2027년 1월 그림책 강의 · 모집 시작 알림 받기">
+<meta name="twitter:description" content="그림책 강의 · 다음 모집 알림 받기">
 <meta name="twitter:image" content="https://books.lihallc.com/og.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -145,7 +145,18 @@
 <div class="bloom b"></div>
 
 <main>
-  <p class="kicker">2027년 1월 개강 예정</p>
+  <!-- BANNER (cohort 1 recruiting): delete this whole block after 2 Jan 2027. -->
+  <style>
+    .banner{display:table;margin:0 auto 26px;padding:8px 18px;border-radius:18px;background:var(--wash);
+      font-size:.86rem;color:var(--ink);text-align:center;text-decoration:none;line-height:1.55}
+    .banner .more{color:var(--denim-deep);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+    .banner:hover .more{color:var(--ink)}
+    .banner:focus-visible{outline:3px solid var(--denim);outline-offset:3px}
+    @media(max-width:479.98px){.banner .t{display:block}.banner .sep{display:none}}
+  </style>
+  <a class="banner" href="https://books.lihallc.com/course/"><span class="t">지금 1기 모집 중이에요 (1월 2일 마감)</span><span class="sep"> · </span><span class="more">자세히 보기</span></a>
+  <!-- /BANNER -->
+  <p class="kicker">그림책 강의 · 다음 모집 알림</p>
   <h1>내가 만든 그림책,<br>아마존에서 실물로 받아보기</h1>
   <p class="desc">미드저니·클로드·피그마로 만들어<br>아마존 KDP 출간까지, 제가 한 그대로.</p>
 
@@ -207,16 +218,6 @@
       </div>
     </fieldset>
 
-    <fieldset class="field">
-      <legend class="q">$99라면 신청하시겠어요?</legend>
-      <p class="hint">녹화 강의 + 줌 라이브 2회 · 4주 과정</p>
-      <div class="chips">
-        <label class="chip"><input type="radio" name="price" value="네"><span>네</span></label>
-        <label class="chip"><input type="radio" name="price" value="고민돼요"><span>고민돼요</span></label>
-        <label class="chip"><input type="radio" name="price" value="아니요"><span>아니요</span></label>
-      </div>
-    </fieldset>
-
     <button type="submit" class="submit">모집 시작 알림 받기</button>
     <p class="status" id="status" role="status" aria-live="polite"></p>
   </form>
@@ -227,7 +228,7 @@
       <path d="M15 24.5l6.2 6.2L33.5 18"/>
     </svg>
     <p>알림 신청 완료!</p>
-    <p class="sub">모집이 시작되면 제일 먼저 알려드릴게요.</p>
+    <p class="sub">다음 모집이 시작되면<br>가장 먼저 알려 드릴게요.</p>
     <a class="cta" href="/">그림책 보러 가기</a>
   </div>
   <footer class="foot"><a href="/">Liha Books</a></footer>
@@ -245,7 +246,7 @@
     where: '1993339749',
     book:  '867213098',
     stuck: '610351712',
-    price: '77317441',
+    price: '77317441', // $99 question, no longer asked on this page (not sent)
   };
 
   const form = document.getElementById('waitlist');
@@ -294,7 +295,6 @@
     const why = picked('why').map(v => v === '기타' && whyOther ? `기타 (${whyOther})` : v);
     body.append('entry.' + ENTRY.book, why.join(', '));
     body.append('entry.' + ENTRY.stuck, picked('stuck').join(', '));
-    body.append('entry.' + ENTRY.price, picked('price')[0] || '');
     try {
       // Google Forms sends no CORS headers, so the response is opaque:
       // only network failures can be caught here.
