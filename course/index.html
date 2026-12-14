@@ -127,19 +127,18 @@
 
   /* price */
   .price{text-align:center;padding:32px 22px}
-  .price .kicker{margin-bottom:4px}
-  .badge{display:inline-block;margin-top:14px;padding:5px 14px 4px;border:1px solid var(--rose);border-radius:40px;
-    font-size:.78rem;font-weight:500;letter-spacing:.08em;color:var(--rose-dark)}
-  .amount{display:flex;justify-content:center;align-items:baseline;gap:14px;margin-top:6px;
+  .price .kicker{margin-bottom:6px;font-weight:400;color:var(--muted)}
+  .amount{display:flex;justify-content:center;align-items:baseline;gap:14px;
     font-family:var(--en);line-height:1.2;color:var(--ink)}
   .amount .was{font-size:1.45rem;color:var(--taupe);text-decoration:line-through;
-    text-decoration-color:var(--rose);text-decoration-thickness:1.5px}
+    text-decoration-color:currentColor;text-decoration-thickness:1.5px}
   .amount .now{font-size:2.8rem}
-  .deal{margin-top:2px;font-size:.86rem;color:var(--muted)}
-  .terms{list-style:none;margin:16px 0 22px;font-size:.95rem;line-height:1.7}
-  .terms li + li{margin-top:6px}
-  .terms .refund{color:var(--rose-dark);font-weight:500}
-  .newyear{margin-bottom:12px;font-size:.95rem;color:var(--ink)}
+  .deal{margin-top:4px;font-size:.86rem;color:var(--muted)}
+  .rule{width:60%;height:1px;margin:24px auto;border:0;background:rgba(111,98,85,.22)}
+  .terms{list-style:none;font-size:.95rem;line-height:1.6;color:var(--ink)}
+  .terms li + li{margin-top:2px}
+  .newyear{margin:32px 0 10px;font-size:.95rem;color:var(--ink)}
+  .refund{margin-top:10px;font-size:.84rem;color:var(--muted)}
   .pay{display:block;width:100%;font-family:var(--ko);font-size:1.02rem;font-weight:500;text-align:center;text-decoration:none;
     background:var(--rose-deep);color:#fff;border:0;padding:15px 20px;border-radius:40px;cursor:pointer;
     box-shadow:0 2px 8px -2px rgba(42,58,74,.12);transition:background .18s}
@@ -272,18 +271,18 @@
   </div>
 
   <section class="price card" id="apply" aria-labelledby="price-h">
-    <p class="kicker">1기 · 2027년 1월 9일 개강</p>
+    <p class="kicker">1기 · 1월 9일(토) 개강</p>
     <h2 id="price-h" class="sr-only">가격과 신청</h2>
-    <p class="badge">1기 한정 특가</p>
     <p class="amount"><s class="was"><span class="sr-only">정가 </span>$99</s><span class="now"><span class="sr-only">1기 가격 </span>$79</span></p>
-    <p class="deal">이번 1기만 $79, 2기부터는 정가 $99예요</p>
+    <p class="deal">1기 특가 · 2기부터 $99</p>
+    <hr class="rule">
     <ul class="terms">
-      <li>모집 마감 <b>2027년 1월 2일(토)</b></li>
       <li>영상 강의 4편 + 줌 라이브 2회 + 자료</li>
-      <li class="refund">5명이 모이지 않으면 전액 환불해 드립니다.</li>
+      <li>모집 마감 <b>1월 2일(토)</b></li>
     </ul>
     <p class="newyear">새해 첫 프로젝트로 내 그림책을 시작해요.</p>
     <a class="pay" data-pay href="#apply">1기 신청하기</a>
+    <p class="refund">5명이 모이지 않으면 전액 환불해 드려요</p>
   </section>
 
   <section class="faq" aria-labelledby="faq-h">
