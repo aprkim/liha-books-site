@@ -46,11 +46,16 @@ The Command Center project reads it each weekday morning to plan April's day.
 - Security decisions: keep Auto mode for everyday site and copy work, and switch to Ask for sign-ins, payments, production data, or long unattended runs. `Read(//Users/aprkim/**)` stays; April decided reading is fine.
 
 ## Unfinished
-- **/course/ cohort 1 sales page:** live since 11 Dec 2026 (6ee71e0). Checkout went live 12 Dec 2026 (353d3a9, 11bc249): price shows ~~$99~~ $79 with "1기 특가 · 2기부터 $99", and the top pill reads "1월 12일 개강 · 4주 · 1기 특가 ~~$99~~ $79". The "1기 신청하기" button opens the Stripe Payment Link in the same tab (one constant `STRIPE_LINK` at the top of `course/index.html`). Also: "결제할 때 시청용 이메일 입력", "미드저니(유료 플랜 필요)", 프롬프트 모음 (클로드·미드저니) on one line, OG description "4주 그림책 강의 · 2027년 1월 12일 개강 · 1기 특가 $79". Desktop (900px+) has a wider 820px layout with live cards and 자료/수강 방법 side by side; mobile is unchanged. GA: `course_checkout_click`. /waitlist/ untouched. Still to do: the phone test of the Stripe page (see Next step).
-- Recruit email + 12/29 reminder for the 32 waitlist people: `marketing/recruit-email.md` (kept out of git so it isn't public on the site).
+- **/course/ cohort 1 sales page:** live since 11 Dec 2026 (6ee71e0); Stripe checkout live since 12 Dec (353d3a9). The "1기 신청하기" button opens the Stripe Payment Link in the same tab (one constant `STRIPE_LINK` at the top of `course/index.html`). GA: `course_checkout_click`. /waitlist/ untouched.
+  - Price: top pill "1월 9일 개강 · 4주 · 1기 특가 ~~$99~~ $79"; price card has a "1기 한정 특가" badge, ~~$99~~ $79, "이번 1기만 $79, 2기부터는 정가 $99예요" (583b94f), and a new-year line above the button.
+  - Copy no longer promises publishing in 4 weeks: "4주 동안 … 아마존 출간 준비까지 끝내요", FAQ "4주 안에 출간까지 되나요?" (c8b9b2d).
+  - **Schedule (changed 14 Dec 2026):** 개강 2027-01-09 (Sat). 개강 라이브 1/9 PT 4pm / ET 7pm = KST 1/10 9am, 90분. Q&A 라이브 1/30 same time = KST 1/31 9am, 60분. VODs on Wednesdays (PT): 1/6 스토리, 1/13 그림, 1/20 레이아웃, 1/27 출간 준비 (includes 한국에서 출간하기). 모집 마감 1/2 (Sat), under 5 people = full refund. OG/meta descriptions say 1월 9일 개강.
+  - FAQ has a Korea-resident item (본인 인증, 세금 양식, 로열티 수령, 실물 받기 covered in VOD 4).
+  - Desktop (900px+) has a wider 820px layout; mobile layout unchanged.
+- Recruit email + 12/29 reminder for the 32 waitlist people: `marketing/recruit-email.md` (kept out of git so it isn't public on the site). **Still has the old schedule** (1월 12일(화), PT 저녁 7시 / ET 밤 10시, 한국 1월 13일 낮 12시) and "같이 출간해요"; update before sending.
 
 ## Next step
-Open https://books.lihallc.com/course/ on a phone, tap "1기 신청하기", and check the Stripe page asks for the viewing email. Then send the recruit email from `marketing/recruit-email.md` to the 명단 list. Reminder goes out 29 Dec 2026.
+Open https://books.lihallc.com/course/ on a phone, tap "1기 신청하기", and check the Stripe page asks for the viewing email. Then update `marketing/recruit-email.md` to the new schedule (1월 9일 개강) and the "출간 준비" wording, and send it to the 명단 list. Reminder goes out 29 Dec 2026.
 
 ## Blockers
 - Goodreads author claim is waiting on approval. After approval, add the Goodreads author URL to `author.sameAs` in the JSON-LD.
