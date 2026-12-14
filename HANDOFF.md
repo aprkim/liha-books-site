@@ -47,7 +47,8 @@ The Command Center project reads it each weekday morning to plan April's day.
 
 ## Unfinished
 - **/course/ cohort 1 sales page:** live since 11 Dec 2026 (6ee71e0); Stripe checkout live since 12 Dec (353d3a9). The "1기 신청하기" button opens the Stripe Payment Link in the same tab (one constant `STRIPE_LINK` at the top of `course/index.html`). GA: `course_checkout_click`. /waitlist/ untouched.
-  - Price: top pill "1월 9일 개강 · 4주 · 1기 특가 ~~$99~~ $79"; price card has a "1기 한정 특가" badge, ~~$99~~ $79, "이번 1기만 $79, 2기부터는 정가 $99예요" (583b94f), and a new-year line above the button.
+  - Price: top pill "1월 9일 개강 · 4주 · 1기 특가 ~~$99~~ $79". Price card (cleaned up 14 Dec 2026) is three blocks with pink only on the button: (1) gray "1기 · 1월 9일(토) 개강", ~~$99~~ $79, gray "1기 특가 · 2기부터 $99"; (2) thin divider, then "영상 강의 4편 + 줌 라이브 2회 + 자료" and "모집 마감 **1월 2일(토)**"; (3) "새해 첫 프로젝트로 내 그림책을 시작해요.", the button, and gray "5명이 모이지 않으면 전액 환불해 드려요" under it. The "1기 한정 특가" badge is gone.
+  - 수강 방법 no longer has the 미드저니/클로드 signup line; FAQ "추가 비용이 있나요?" says 미드저니 유료 플랜 (월 $10부터) is needed (3f20773). Nothing on the page now tells students to sign up for Claude before VOD 1 (1/6).
   - Copy no longer promises publishing in 4 weeks: "4주 동안 … 아마존 출간 준비까지 끝내요", FAQ "4주 안에 출간까지 되나요?" (c8b9b2d).
   - **Schedule (changed 14 Dec 2026):** 개강 2027-01-09 (Sat). 개강 라이브 1/9 PT 4pm / ET 7pm = KST 1/10 9am, 90분. Q&A 라이브 1/30 same time = KST 1/31 9am, 60분. VODs on Wednesdays (PT): 1/6 스토리, 1/13 그림, 1/20 레이아웃, 1/27 출간 준비 (includes 한국에서 출간하기). 모집 마감 1/2 (Sat), under 5 people = full refund. OG/meta descriptions say 1월 9일 개강.
   - FAQ has a Korea-resident item (본인 인증, 세금 양식, 로열티 수령, 실물 받기 covered in VOD 4).
