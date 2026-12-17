@@ -151,6 +151,11 @@
   .seat-dots span.taken{background:#CFC6B8}
   .seat-note{margin:12px 0 22px;font-size:.92rem;color:var(--ink)}
   .seat-note .nb{display:inline-block}
+  /* cohort 1 full (12 of 12): set by the seat script */
+  .full-title{margin-top:2px;font-size:1.5rem;font-weight:700;line-height:1.4;color:var(--ink)}
+  .cohort-full .open-only,.cohort-full .seat-dots{display:none}
+  .cohort-full .seat-note{margin:16px 0 20px;line-height:1.6;color:var(--muted)}
+  .cohort-full .price{padding-bottom:38px}
   .refund{margin-top:14px;font-size:.84rem;color:var(--muted)}
   .pay{display:block;width:100%;font-family:var(--ko);font-size:1.02rem;font-weight:500;text-align:center;text-decoration:none;
     background:var(--rose-deep);color:#fff;border:0;padding:15px 20px;border-radius:40px;cursor:pointer;
@@ -204,6 +209,7 @@
     .pair .card{flex:1}
     .dots li{font-size:1.02rem}
     .price{max-width:540px;margin-left:auto;margin-right:auto}
+    .cohort-full .price{padding-bottom:46px}
     .faq summary{font-size:1.05rem}
     .faq details p{font-size:1rem}
   }
@@ -217,7 +223,7 @@
   <p class="kicker" data-kicker>1기 모집 · 2027년 1월</p>
   <h1>내 그림책을<br>아마존에서 실물로</h1>
   <p class="desc">4주 동안 내 그림책을 만들어<br>아마존 출간 준비까지.</p>
-  <p class="format">1월 9일 개강 · 4주 · <span class="tag">1기 특가</span><s aria-label="정가 $99">$99</s><b>$79</b></p>
+  <p class="format" data-format>1월 9일 개강 · 4주 · <span class="tag">1기 특가</span><s aria-label="정가 $99">$99</s><b>$79</b></p>
 
   <div class="hero-cta">
     <a class="pay" data-pay data-cta href="#apply">1기 신청하기</a>
@@ -291,19 +297,20 @@
   </div>
 
   <section class="price card" id="apply" aria-labelledby="price-h">
-    <p class="kicker">1기 · 1월 9일(토) 개강</p>
+    <p class="kicker" data-price-kicker>1기 · 1월 9일(토) 개강</p>
+    <p class="full-title" data-full-title hidden></p>
     <h2 id="price-h" class="sr-only">가격과 신청</h2>
-    <p class="amount"><s class="was"><span class="sr-only">정가 </span>$99</s><span class="now"><span class="sr-only">1기 가격 </span>$79</span></p>
-    <p class="deal">1기 특가 · 2기부터 $99</p>
-    <hr class="rule">
-    <ul class="terms">
+    <p class="amount open-only"><s class="was"><span class="sr-only">정가 </span>$99</s><span class="now"><span class="sr-only">1기 가격 </span>$79</span></p>
+    <p class="deal open-only">1기 특가 · 2기부터 $99</p>
+    <hr class="rule open-only">
+    <ul class="terms open-only">
       <li>영상 강의 4편 + 줌 라이브 2회 + 자료</li>
       <li data-deadline>모집 마감 <b>1월 2일(토)</b></li>
     </ul>
     <div class="seat-dots" aria-hidden="true"></div>
     <p class="seat-note"></p>
     <a class="pay" data-pay data-cta href="#apply">1기 신청하기</a>
-    <p class="refund">개강 확정! 1월 9일에 만나요.</p>
+    <p class="refund" data-refund>개강 확정! 1월 9일에 만나요.</p>
   </section>
 
   <section class="faq" aria-labelledby="faq-h">
@@ -376,11 +383,22 @@
       /* Cohort 1 is full: no Stripe link on the page, both buttons go to the cohort 2 waitlist. */
       document.querySelector('[data-kicker]').textContent = '1기 마감 · 2기 알림 받기';
       document.querySelector('[data-deadline]').remove();
+      document.documentElement.classList.add('cohort-full');
+      document.querySelector('[data-format]').textContent = '1기 마감 · 2기 모집 예정';
+      document.querySelectorAll('[data-seats-left]').forEach(p => p.remove());
+      document.querySelector('[data-price-kicker]').textContent = '1기 · 3일 만에 마감';
+      const title = document.querySelector('[data-full-title]');
+      title.textContent = total + '자리가 모두 찼어요';
+      title.hidden = false;
+      document.querySelector('.seat-note').innerHTML =
+        '2기가 열리면 <span class="nb">가장 먼저 알려 드릴게요.</span>';
+      document.querySelector('[data-refund]').remove();
       document.querySelectorAll('[data-cta]').forEach(a => {
         a.removeAttribute('data-pay');
         a.href = '/waitlist/';
         a.textContent = '2기 알림 받기';
       });
+      document.querySelector('#apply [data-cta]').textContent = '이메일로 알림 받기';
     }
   })();
 
