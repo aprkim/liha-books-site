@@ -145,7 +145,7 @@
 <div class="bloom b"></div>
 
 <main>
-  <!-- BANNER (cohort 1 recruiting): delete this whole block after 2 Jan 2027. -->
+  <!-- BANNER (cohort 1 recruiting): hides itself when cohort 1 is full (/seats.js). Delete this whole block after 2 Jan 2027. -->
   <style>
     .banner{display:table;margin:0 auto 26px;padding:8px 18px;border-radius:18px;background:var(--wash);
       font-size:.86rem;color:var(--ink);text-align:center;text-decoration:none;line-height:1.55}
@@ -155,6 +155,10 @@
     @media(max-width:479.98px){.banner .t{display:block}.banner .sep{display:none}}
   </style>
   <a class="banner" href="https://books.lihallc.com/course/"><span class="t">지금 1기 모집 중이에요 (1월 2일 마감)</span><span class="sep"> · </span><span class="more">자세히 보기</span></a>
+  <script src="/seats.js"></script>
+  <script>
+    if (typeof SEATS_TAKEN === 'number' && SEATS_TAKEN >= SEATS_TOTAL) document.querySelector('.banner').remove();
+  </script>
   <!-- /BANNER -->
   <p class="kicker">그림책 강의 · 다음 모집 알림</p>
   <h1>내가 만든 그림책,<br>아마존에서 실물로 받아보기</h1>

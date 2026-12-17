@@ -5,11 +5,9 @@
 <script>
   /* Course payment link (Stripe Payment Link). Change only this line. */
   const STRIPE_LINK = 'https://buy.stripe.com/aFaaEXgCcf0D7Hnafr28800';
-  /* Cohort 1 seats. Change only SEATS_TAKEN; every seat line and dot on the page follows it.
-     At SEATS_TAKEN = SEATS_TOTAL both buttons become "2기 알림 받기" and go to /waitlist/. */
-  const SEATS_TOTAL = 12;
-  const SEATS_TAKEN = 11;
+  /* Cohort 1 seats live in /seats.js (one number, shared with /waitlist/). */
 </script>
+<script src="/seats.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-STR03MW9GG"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -216,7 +214,7 @@
 <div class="bloom b"></div>
 
 <main>
-  <p class="kicker">1기 모집 · 2027년 1월</p>
+  <p class="kicker" data-kicker>1기 모집 · 2027년 1월</p>
   <h1>내 그림책을<br>아마존에서 실물로</h1>
   <p class="desc">4주 동안 내 그림책을 만들어<br>아마존 출간 준비까지.</p>
   <p class="format">1월 9일 개강 · 4주 · <span class="tag">1기 특가</span><s aria-label="정가 $99">$99</s><b>$79</b></p>
@@ -300,7 +298,7 @@
     <hr class="rule">
     <ul class="terms">
       <li>영상 강의 4편 + 줌 라이브 2회 + 자료</li>
-      <li>모집 마감 <b>1월 2일(토)</b></li>
+      <li data-deadline>모집 마감 <b>1월 2일(토)</b></li>
     </ul>
     <div class="seat-dots" aria-hidden="true"></div>
     <p class="seat-note"></p>
@@ -354,7 +352,7 @@
 </main>
 
 <script>
-  /* Seats: built from SEATS_TOTAL and SEATS_TAKEN (top of this file). */
+  /* Seats: built from SEATS_TOTAL and SEATS_TAKEN in /seats.js. */
   (function () {
     const total = SEATS_TOTAL;
     const taken = Math.min(Math.max(SEATS_TAKEN, 0), total);
@@ -376,6 +374,8 @@
 
     if (full) {
       /* Cohort 1 is full: no Stripe link on the page, both buttons go to the cohort 2 waitlist. */
+      document.querySelector('[data-kicker]').textContent = '1기 마감 · 2기 알림 받기';
+      document.querySelector('[data-deadline]').remove();
       document.querySelectorAll('[data-cta]').forEach(a => {
         a.removeAttribute('data-pay');
         a.href = '/waitlist/';
